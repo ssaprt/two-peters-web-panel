@@ -1,0 +1,159 @@
+
+.borderPanel {
+    position: relative;
+    background-color: var(--global-bg-color);
+    border-radius: 8px;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.top {
+  /* Добавьте, чтобы кнопка центрировалась */
+  display: flex;
+  position: relative;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+
+  box-shadow: 0px 4px 14px 2px rgba(0, 0, 0, .2);
+  
+}
+
+.topLeft {
+    user-select: none;
+    position: relative;
+    display: block;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    font-size: 14px;
+    padding: 0 20px;
+    color: var(--global-default-color-text);
+    font-family: var(--1nth-font);
+}
+
+.topLeft p {
+    margin-left: 4px;
+    font-size: 12px;
+    opacity: 1;
+    letter-spacing: .75px;
+}
+
+.logout {
+    --color-button: rgb(255, 158, 158);
+    cursor: pointer;
+  margin-right: 10px;
+  background: rgba(255, 90, 90, 0.13);
+  padding: 4px 12px;
+  border-radius: 2px;
+
+  color: var(--color-button);
+  border: 1px solid var(--color-button);
+  box-shadow: 0 2px 6px 1px rgba(0, 0, 0, .4);
+}
+
+.logout:disabled {
+    cursor: not-allowed;
+    --color-button: grey;
+}
+
+.close {
+    cursor: pointer;
+    display: block;
+    width: min-content;
+    height: min-content;
+  cursor: pointer;
+  margin: 10px
+}
+
+.close svg {
+    pointer-events: none;
+
+    fill: rgba(255, 255, 255, .1);
+    width: 40px;
+    height: 40px;
+}
+
+.close:hover svg {
+    fill: rgba(255, 255, 255, .2);
+}
+
+.overlayBody {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+
+.body {
+    width: 100%;
+    position: relative;
+    overflow-y: auto; /* Если контента много */
+
+    overflow-y: auto;
+    max-height: 100%;
+    min-height: 100%;
+    height: auto;
+    display: flex;
+  flex-direction: column;
+
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 20px;
+}
+
+.dropDownList {
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: normal;
+  align-content: stretch;
+    padding: 10px 0;
+}
+
+
+.permissionsPrimaryUser {
+  width: 100%;
+ 
+  border-radius: 4px;
+  padding: 0px 6px;
+  box-shadow:  0 2px 6px 1px rgba(0, 0, 0, .4);
+
+}
+
+.otherUsersHead {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  align-content: center;
+  padding: 2px 0px;
+  user-select: none;
+}
+
+.otherUsersHead button {
+  padding: 10px 12px;
+  border-radius: 4px;
+  width: auto;
+}
+
+.otherUsersHead button > svg {
+  height: 30px;
+}
+
+
+.addIser {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 40px;
+}

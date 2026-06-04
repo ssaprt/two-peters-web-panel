@@ -1,0 +1,142 @@
+.otherUsers {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    flex-wrap: nowrap;
+
+    
+}
+
+.user {
+    display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: normal;
+  align-content: normal;
+  box-shadow:  0 2px 6px 1px rgba(0, 0, 0, .4);
+  margin: 8px 0;
+    padding: 4px;
+
+}
+
+
+.top {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: stretch;
+    align-content: center;
+
+}
+
+.topLeft, .topRight {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    align-content: center;
+
+align-items: stretch;
+}
+
+
+.topRight {
+    align-items: center;
+}
+
+.section {
+   
+    display: flex;
+    width: fit-content;
+    padding: 4px 4px;
+    margin: 2px 2px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255, 255, 255, .03);
+    border-radius: 4px;
+    box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, .2);
+}
+
+.section b, .section span {
+ font-size: 10px;
+ color: var(--default-neutral-color);
+ margin-left: 4px;
+}
+
+.section span, .section > div, .section > button {
+    margin-left: 6px;
+}
+
+.section > button {
+    display: block;
+    height: 24px;
+    border-radius: 4px;
+}
+
+.topRight > button {
+    border-radius: 4px;
+}
+
+.section:last-of-type > button {
+    width: 28px;
+}
+
+.section:last-of-type > button > svg {
+    height: 14px;
+    width: 14px;
+}
+
+
+.topLeft h3 {
+    font-size: 12px;
+    font-weight: 300;
+    margin: 0px 2px;
+}
+
+
+
+
+
+.modal {
+    position: relative;
+    margin: 10px auto;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+}
+
+.modal h3 {
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: var(--default-neutral-color);
+    width: 240px;
+    text-align: center;
+}
+
+
+.modalButtons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    align-items: center;
+    align-content: center;
+    margin-top: 4px;
+}
+
+.modalButtons button {
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 300;
+}
+

@@ -1,0 +1,210 @@
+.tagOverlay {
+    position: relative;
+    z-index: 2;
+    border: 1px dashed transparent;
+    display: flex;
+    
+    margin: 4px 0px;
+    border-radius: 4px;
+    width: auto;
+}
+
+.tagOverlay:hover {
+    border: 1px solid rgba(255, 255, 255, .3);
+    box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, .8);
+    background: rgba(0, 0, 0, .3);
+}
+
+
+
+
+.tag {
+    position: relative;
+    width: 100%;
+    padding: 10px 4px;
+    margin: 4px 0px;
+    margin-left: 26px;
+    margin-right: 36px;
+    font-family: "Open Sans", sans-serif;
+    color: rgba(255, 255, 255, .55);
+}
+
+.tagA, .tagTel {
+  padding: 0px;
+}
+
+.tag:not(.tagA, .tagTel) {
+    padding-left: 12px;
+}
+
+.tag:not([data-name="ссылка"], [data-name="кнопка вызова"])::before {
+    content: attr(data-name);
+    font-weight: normal;
+    position: absolute;
+    left: 14px;
+    top: -1px;
+    pointer-events: none;
+    font-size: 9px;
+    color: rgba(255, 255, 255, .4);
+    z-index: 2;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 8px;
+    background: var(--global-bg-color);
+    padding: 0px 4px;
+}
+
+.tag:not([data-name="ссылка"], [data-name="кнопка вызова"])::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    width: calc(100% - 10px);
+    height: calc(100% - 10px);
+    top: 5px;
+    z-index: 1;
+    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 8px;
+}
+
+.space::before, .space::after {
+    display: none;
+}
+
+.tag[contenteditable]:focus {
+    border: none;
+    outline: none;
+}
+
+
+
+p.tag {
+    font-size: 14px;
+}
+
+span.tag {
+    font-size: 14px;
+}
+
+b.tag, i.tag, strong.tag {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+a.tag {
+    color: var(--global-color-link);
+}
+
+.active {
+    border: 1px solid rgba(255, 255, 255, .3);
+    box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, .8);
+    background: rgba(0, 0, 0, .3);
+}
+
+.space {
+    border: 1px solid rgba(255, 255, 255, .13);
+    box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, .8);
+    background: rgba(0, 0, 0, .3);
+    font-size: 10px;
+    margin-left: 30px;
+    padding: 4px;
+    padding-left: 10px;
+    border-radius: 8px;
+    user-select: none;
+}
+
+.hrefWrapper {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-left: 6px;
+    border: 1px solid rgba(255, 255, 255, .21);
+    margin: 2px;
+    padding: 4px;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.hrefWrapper p {
+    position: relative;
+    pointer-events: none;
+    margin-right: 6px;
+    font-size: 10px;
+    color: rgba(255, 255, 255, .4);
+    
+}
+
+.href, .linkText {
+    display: block;
+    flex: 1;
+    
+    position: relative;
+    color: var(--global-color-link);
+    
+    font-size: 12px;
+}
+
+.href[contenteditable]:focus, .linkText[contenteditable]:focus {
+    outline: none;
+}
+
+
+
+.drag {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor:grab;
+    width: 24px;
+    height: 100%;
+    z-index: 20;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    background: url("@/assets/icons/common/move.svg") center center no-repeat;
+    background-size: 20px 20px;
+    background-position: center;
+}
+
+
+.svg {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  z-index: 20;
+  color: grey;
+}
+
+
+.svg:hover {
+    color: red;
+}
+
+.insertTop::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -3px;
+    height: 3px;
+    background: var(--global-color-link);
+    border-radius: 2px;
+}
+
+.insertBottom::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 3px;
+    background: var(--global-color-link);
+    border-radius: 2px;
+}

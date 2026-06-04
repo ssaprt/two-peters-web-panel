@@ -1,0 +1,36 @@
+.overlay {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  container-type: size;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.overlay span {
+  font-family: var(--1nth-font);
+  font-size: 8cqmin;
+  font-weight: 300;
+  color: var(--global-warning-color);
+  margin-top: 8px;
+  user-select: none;
+}
+
+.overlay svg {
+  width: 80cqmin;
+  height: 80cqmin;
+  max-width: 300px;
+  max-height: 300px;
+  object-fit: contain;
+}
+
+.overlay svg path {
+  fill: transparent;
+  stroke: var(--global-warning-color);
+  stroke-width: 1px;
+}

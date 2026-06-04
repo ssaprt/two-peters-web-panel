@@ -1,0 +1,85 @@
+.tabDefault {
+    padding: 6px 2px;
+    padding-top: 0px;
+    padding-bottom: 8px;
+    border-radius: 16px 16px 0px 0px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    background: none;
+    display: block;
+    top: 1px;
+    transition: background .13s ease-in-out, box-shadow .13s ease-in-out;
+    box-shadow: none;
+    user-select: none;
+}
+
+.active {
+    background: var(--global-bg-color);
+    pointer-events: none;
+    box-shadow: 0px -4px 5px 0px rgba(0, 0, 0, .2);
+}
+
+.tabDefault:hover .inner {
+    background: #333333;
+}
+
+/* Левая сторона с вырезом */
+.tabDefault::before, .tabDefault::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: -18px;
+    width: 20px;
+    height: 80%;
+    background: inherit;
+
+    z-index: 1;
+    clip-path: polygon(100% 0%, 100% 100%, 0% 100%, 17% 97%, 35% 95%, 48% 93%, 62% 90%, 70% 87%, 79% 81%, 86% 73%, 91% 62%, 94% 46%, 96% 33%, 98% 19%);
+  }
+  
+  /* Правая сторона с вырезом */
+  .tabDefault::after {
+    left: auto;
+    right: -18px;
+    transform: scale(-1, 1);
+    
+  }
+
+.inner {
+    border-radius: 12px;
+    background: var(--global-bg-color);
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    align-content: center;
+
+    color: var(--global-neutral-color);
+    stroke: var(--global-neutral-color);
+    fill: var(--global-neutral-color);
+    transition: color .13s ease-in-out, stroke .13s ease-in-out, fill .13s ease-in-out;
+}
+
+.active .inner {
+    color: var(--global-color-link);
+    stroke: var(--global-color-link);
+    fill: var(--global-color-link);
+}
+
+
+.inner svg {
+    width: 20px;
+    height: 20px;
+    margin-right: 4px;
+    fill: inherit;
+    stroke: inherit;
+}
+
+.inner span {
+    color: inherit;
+    font-size: 12px;
+    font-weight: 500;
+}

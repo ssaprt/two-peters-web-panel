@@ -1,0 +1,458 @@
+.root {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: calc(100% - 10px);
+    height: calc(100% - 10px);
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.left, .center, .rColumn {
+    height: auto;
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    align-content: center;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .06);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+    position: relative;
+    padding: 0px 10px;
+    padding-left: 0px;
+    
+}
+
+.scrollLeft {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    padding: 0 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+}
+
+.generalTitle {
+    width: 100%;
+    position: relative;
+    padding: 8px 10px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .06);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+    margin: 10px 0;
+    font-size: 12px;
+    color: var(--global-neutral-color);
+    font-family: var(--1nth-font);
+}
+
+.section {
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    margin: 4px 0;
+}
+
+.section > span {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--global-neutral-color);
+    opacity: .7;
+    margin-bottom: 3px;
+    margin-left: 2px;
+}
+
+.section > div {
+    margin: 0px;
+    width: 100%;
+}
+
+.section > div > input {
+    
+    font-size: 12px;
+}
+
+.inline {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.inline > span {
+    flex: 1;
+}
+
+.inline > div {
+    width: 50px;
+}
+
+.overlayImgBlock {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    max-width: 225px;
+    margin: 10px auto !important;
+    position: relative;
+    border-radius: 4px;
+}
+
+.overlayImgBlock > div {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+
+.overlayImgBlock > div > img, .overlayImgBlock > div > video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+
+.section > label {
+    position: relative;
+    width: 100%;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: rgba(255, 255, 255, .03);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+    color: var(--global-color-link);
+    text-align: center;
+    cursor: pointer;
+    padding: 8px 12px;
+    font-size: 12px;
+    margin-top: 4px;
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    gap: 6px;
+}
+
+.section > label:hover {
+    background: rgba(255, 255, 255, .06);
+}
+
+.section > label > svg {
+    width: 16px;
+    fill: var(--global-color-link);
+}
+
+.center {
+    margin-left: 10px;
+    padding-left: 10px;
+}
+
+.scroll {
+    overflow-y: auto;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    box-sizing: border-box;
+    padding: 0 4px;
+}
+
+
+
+.rColumn {
+    width: auto;
+    flex: 1;
+    margin-left: 10px;
+    padding: 0px 10px;
+
+    
+}
+
+.rTop {
+    display: flex;
+    flex-direction: row;
+    height: 360px;
+    width: 100%;
+    padding: 0px;
+    position: relative;
+    overflow: hidden;
+    align-items: stretch;
+}
+
+.sectionRight, .sectionRR {
+    display: flex;
+    flex-direction: column;
+    min-width: 260px;
+}
+
+.sectionRR {
+    margin-left: 6px;
+    width: auto;
+    min-width: auto;
+    flex: 1;
+}
+
+
+.sectionDate {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    align-items: center;
+    align-content: center;
+    width: 100%;
+    position: relative;
+    margin: 6px 0;
+    gap: 6px;
+}
+
+.sectionDate > span:nth-of-type(1) {
+    width: 24px;
+    font-size: 12px;
+    color: var(--global-color-link);
+}
+
+
+
+
+
+.generalTitle button {
+    border-radius: 2px;
+    position: absolute;
+    right: 1px;
+    top: 1px;
+}
+
+
+
+.deleteBlock {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    position: relative;
+}
+
+.deleteBlock button {
+    border-radius: 2px;
+    padding: 8px 12px;
+}
+
+.buttons {
+    display: flex;
+    flex-direction:  row;
+    justify-content: end;
+    align-items: center;
+    align-content: center;
+    width: 100%;
+    position: relative;
+    margin: 10px 0;
+    gap: 6px;
+}
+
+.buttons > button {
+    border-radius: 2px;
+    padding: 10px 18px;
+}
+
+
+
+.listFairs {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+    border-radius: 4px;
+    overflow: hidden;
+    min-height: 0;
+    max-width: 100%;
+    min-width: 100%;
+    margin-bottom: 10px;
+    padding-right: 14px;
+    position: relative;
+}
+
+.scroller {
+    overflow-y: auto;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    box-sizing: border-box;
+    gap: 8px;
+    padding: 6px;
+}
+
+.overlayScroller {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    gap: 6px;
+    padding: 0px 10px;
+}
+
+.list {
+    width: 100%;
+    position: relative;
+    min-height: 1;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.fairr {
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 8px;
+    background: rgba(255, 255, 255, .02);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+    border-radius: 4px;
+    margin: 8px 0px;
+}
+
+.fairr > span {
+    font-size: 12px;
+    color: var(--global-color-link);
+    text-align: center;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.fairr:hover {
+    background: rgba(255, 255, 255, .06);
+}
+
+.divClose > button {
+    border-radius: 2px;
+    padding: 10px 12px;
+}
+
+
+.messagesBox {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    border-radius: inherit;
+    position: absolute;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+.messagesBox:before {
+    content: "";
+    opacity: .08;
+    pointer-events: none;
+    z-index: -1;
+    background: var(--pallet-from-site) repeat;
+    width: 100%;
+    height: 100%;
+    -webkit-mask: var(--pallet-from-site);
+    -webkit-mask: var(--pallet-from-site);
+    mask: var(--pallet-from-site);
+    background-position: 50%;
+    background-size: 120px 120px;
+    background-color: var(--global-neutral-color);
+    position: absolute;
+    top: 0;
+    left: 0;
+    -webkit-mask-size: 120px 120px;
+    mask-size: 120px 120px;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+}
+
+.header {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    align-content: start;
+    padding: 4px;
+    padding-left: 8px;
+    flex: 1;
+    flex-shrink: 0;
+    z-index: 5;
+    margin: 4px;
+    max-height: 40px;
+        background: var(--default-backdrop-color);
+    border: 1px solid var(--default-backdrop-color);
+    border-radius: 10px 10px 8px 8px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 3px 3px #000c;
+}
+
+.header > span:first-of-type {
+    font-size: 14px;
+    font-weight: 400;
+    font-family: var(--4nth-font);
+    color: var(--global-color-link);
+
+}
+
+.header button {
+    border-radius: 2px;
+}
+
+
+.wrapper {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    position: relative;
+}
+
+.scroll {
+    display: flex;
+    flex: 1;
+    min-height: 100%;
+    min-width: 0;
+    flex-direction: column;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    height: auto;
+    align-items: start;
+}
+
+.fItem {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    padding: 10px;
+    width: 100%;
+    flex-shrink: 0;
+    margin: 10px auto;
+    border: 1px solid var(--default-backdrop-color);
+    border-radius: 10px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    position: relative;
+}
+
+

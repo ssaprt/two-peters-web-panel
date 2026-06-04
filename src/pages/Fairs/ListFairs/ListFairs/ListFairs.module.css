@@ -1,0 +1,47 @@
+
+
+.divCount {
+    display: block;
+}
+
+.divCount > * {
+    font-family: var(--2nth-font);
+    font-size: 12px;
+    color: var(--global-neutral-color);
+    font-weight: 300;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+   position: absolute;
+    right: 10px;
+    bottom: 10px;
+}
+
+.buttons > button {
+    border-radius: 2px;
+   padding: 10px;
+}
+
+.deleteBlock {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+.deleteBlock > button {
+    border-radius: 4px;
+    padding: 6px 12px;
+    width: 100%;
+    margin: 8px;
+    text-align: center;
+    display: block;
+}

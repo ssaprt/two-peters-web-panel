@@ -1,0 +1,73 @@
+.modalButtons {
+    display: flex;
+    justify-content: center;
+    margin: 10px auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    align-content: center;
+}
+
+.modalButtons button {
+    padding: 6px 12px;
+    border-radius: 2px;
+}
+
+
+.section {
+    display: flex;
+
+    padding: 4px 10px;
+    margin: 8px;
+    width: 240px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+    background: rgba(255, 255, 255, .03);
+    border-radius: 4px;
+    box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, .2);
+}
+
+.section > div {
+    width: 46px;
+}
+
+.section span {
+    font-size: 12px;
+    color: var(--global-neutral-color);
+}
+
+
+.errors {
+    display: flex;
+    justify-content: center;
+    margin: 2px auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    align-content: center;
+    user-select: none;
+}
+
+.errors p {
+    margin: 2px auto;
+    color: var(--global-warning-color);
+    font-size: 12px;
+}
+
+.errors span {
+    margin: 2px auto;
+    color: var(--success-color);
+    font-size: 12px;
+}
+
+.formAddNewUser {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+}

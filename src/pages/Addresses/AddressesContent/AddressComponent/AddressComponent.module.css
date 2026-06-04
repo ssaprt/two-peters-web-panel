@@ -1,0 +1,293 @@
+.container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+    border-radius: 8px;
+    background: #000;
+    height: auto;
+    margin: 20px;
+    position: relative;
+    width: 25vw;
+    aspect-ratio: 1/1;
+    box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, .8);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.top {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    width: calc(100% - 16px);
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+    z-index: 2;
+}
+
+.left, .center, .right {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    padding: 6px;
+    background: rgba(0, 0, 0, .7);
+    backdrop-filter: blur(4px);
+    border-radius: 24px;
+    box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, .8);
+    border: 1px solid var(--global-color-link);
+}
+
+.left:hover, .center:hover, .right:hover {
+    background: rgba(0, 0, 0, .8);
+}
+
+.left {
+    cursor: pointer;
+    padding: 0px;
+    background: none;
+    border: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    border-radius: 0px;
+}
+
+.left:hover {
+    background: none;
+    border: none;
+    backdrop-filter: none;
+    box-shadow: none;
+}
+
+.left svg {
+    width: 36px;
+    padding: 4px;
+    object-fit: contain;
+    height: auto;
+    fill: var(--global-color-link);
+    background: rgba(0, 0, 0, .7);
+    backdrop-filter: blur(4px);
+    border-radius: 24px;
+    box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, .8);
+    border: 1px solid var(--global-color-link);
+}
+
+.left svg:nth-of-type(2) {
+   
+    margin-left: 6px;
+}
+
+.switch {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    
+}
+
+.switch span {
+    font-size: 10px;
+    margin-right: 3px;
+    margin-left: 6px;
+    color: var(--global-color-link);
+}
+
+
+.iconFairs {
+    position: relative;
+   width: 36px;
+   height: 36px;
+   border-radius: 50%;
+    margin-left: 6px;
+}
+
+.iconFairs svg {
+    border: none !important;
+    width: 36px !important;
+    padding: 0 !important;
+    position: relative;
+    overflow:  visible !important;
+}
+
+.iconFairs::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    border-radius: inherit;
+    animation: 1s linear infinite pulsez_news-block;
+    pointer-events: none;
+}
+
+@-webkit-keyframes pulsez_news-block {
+  0% {
+    -webkit-box-shadow: 0 0 0 0 rgba(204, 169, 44, 0.4);
+  }
+
+  70% {
+    -webkit-box-shadow: 0 0 0 10px rgba(204, 169, 44, 0);
+  }
+
+  100% {
+    -webkit-box-shadow: 0 0 0 0 rgba(204, 169, 44, 0);
+  }
+}
+
+@keyframes pulsez_news-block {
+  0% {
+    -webkit-box-shadow: 0 0 0 0 var(--global-color-link);
+    box-shadow: 0 0 0 0 var(--global-color-link);
+  }
+
+  70% {
+    -webkit-box-shadow: 0 0 0 10px rgba(204, 169, 44, 0);
+    box-shadow: 0 0 0 10px rgba(204, 169, 44, 0);
+  }
+
+  100% {
+    -webkit-box-shadow: 0 0 0 0 rgba(204, 169, 44, 0);
+    box-shadow: 0 0 0 0 rgba(204, 169, 44, 0);
+  }
+}
+
+.right {
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+.right button {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    margin: 0px;
+}
+
+.right button:nth-of-type(2) {
+    position: absolute;
+    top: 32px;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    margin: 10px 0px;
+    background: rgba(0, 0, 0, .7);
+    border: 1px solid var(--global-color-link);
+}
+
+.imgDiv {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    z-index: 1;
+}
+
+.imgDiv img {
+    object-fit: cover !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important; 
+    border-radius: inherit !important;
+}
+
+.bottom {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.85),
+        rgba(0,0,0,0.6),
+        rgba(0,0,0,.7)
+    );
+    height: 60px;
+    overflow: hidden;
+    display: flex;
+    z-index: 3;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, .8);
+    border-top: 1px solid var(--global-color-link);
+}
+
+.address {
+    font-size: 12px;
+    padding: 6px;
+    color: var(--global-neutral-color);
+    font-family: var(--1nth-font);
+}
+
+
+.bunner {
+    position: absolute;
+    top: calc(100% - 7px);
+    z-index: -15;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    cursor: pointer;
+    perspective: 600px;
+}
+
+.svg {
+    width: 80px;
+    height: auto;
+    position: absolute;
+    visibility: hidden;
+    transform-origin: center 6px;
+    transform: rotate(20deg);
+}
+
+
+.close {
+    visibility: visible;
+    position: relative;
+    fill: var(--danger-color);
+    transform-origin: center 6px;
+    filter:
+        drop-shadow(-.8px -.8px 0px rgba(0,0,0,1))
+        drop-shadow(.8px .8px 0px rgba(0,0,0,1))
+        drop-shadow(2px 2px 0px var(--danger-color));
+        transform-style: preserve-3d;
+        will-change: transform;
+    animation: pulse 10s infinite ease-in-out;
+}
+
+
+
+.open {
+    visibility: visible;
+    position: relative;
+    fill: var(--success-color);
+    filter:
+        drop-shadow(-.8px -.8px 0px rgba(0,0,0,1))
+        drop-shadow(.8px .8px 0px rgba(0,0,0,1))
+        drop-shadow(2px 2px 0px var(--success-color));
+        transform-style: preserve-3d;
+        will-change: transform;
+   animation: pulse 10s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%   { transform: rotateX(0deg)  rotateY(0deg)  rotateZ(0deg); }
+    10%  { transform: rotateX(10deg) rotateY(-12deg) rotateZ(3deg); }
+    25%  { transform: rotateX(6deg)  rotateY(8deg)  rotateZ(-2deg); }
+    40%  { transform: rotateX(18deg) rotateY(-6deg) rotateZ(4deg); }
+    55%  { transform: rotateX(12deg) rotateY(10deg) rotateZ(-3deg); }
+    70%  { transform: rotateX(8deg)  rotateY(-4deg) rotateZ(2deg); }
+    85%  { transform: rotateX(4deg)  rotateY(3deg)  rotateZ(-1deg); }
+    100% { transform: rotateX(0deg)  rotateY(0deg)  rotateZ(0deg); }
+}
+

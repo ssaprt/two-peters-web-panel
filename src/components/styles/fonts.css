@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --1nth-font: 'Montserrat', sans-serif;
+    --2nth-font: 'Roboto', sans-serif;
+    --3nth-font: 'Lato', sans-serif;
+    --4nth-font: 'Open Sans', sans-serif;
+    --title-font: 'Cormorant Garamond', serif;
+}
+
+
+html {
+    font-family: var(--4nth-font);
+  
+    line-height: 1.4;
+
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #262626;
+    -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+
+html p {
+
+    margin: 0px;
+}
+

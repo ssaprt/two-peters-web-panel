@@ -1,0 +1,12 @@
+.set {
+    will-change: max-height, margin, opacity, height;
+    width: 100%;
+    height: auto;
+    margin: 10px auto;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid var(--success-color);
+    box-shadow: 0 0 4px 0px rgba(0, 0, 0, .4);
+}

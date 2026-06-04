@@ -1,0 +1,62 @@
+.sectionSpan {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+
+
+.iterationPermissions {
+    display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  align-content: stretch;
+  
+  padding: 2px 12px;
+  margin: 2px 0;
+  border-radius: 2px;
+}
+
+.iterationPermissions span  {
+    font-size: 12px;
+}
+
+
+.permissionsBlock, .typeRole {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    align-content: center;
+}
+
+.typePermissions, .typeRole span {
+    margin: 0 2px;
+    font-size: 12px;
+    
+}
+
+.permissionsBlock p, .typeRole p {
+    margin: 0px 0px;
+}
+
+
+
+.typePermissions {
+    color: red;
+}
+
+.typePermissions.active {
+    color: var(--success-color);
+}
+
+.typePermissions:first-of-type {
+    margin-left: 4px;
+}
+
+.typeRole span {
+    color: var(--success-color);
+}
+

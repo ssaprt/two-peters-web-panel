@@ -1,0 +1,149 @@
+.topInfo {
+    font-family: var(--4nth-font);
+    font-size: 14px;
+    position: absolute;
+}
+
+
+
+.instanceList {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    align-content: normal;
+    margin: 0 6px;
+}
+
+.sectionDefaultProduct {
+    display: block;
+    width: inherit;
+    height: inherit;
+    position: absolute;
+    width: 100%;
+    aspect-ratio: 1/1;
+   z-index: 4;
+   pointer-events: none !important;
+   
+}
+.sectionDefaultProduct img {
+    width: auto !important;
+    height: 90% !important;
+    right: 5% !important;
+    position: absolute;
+     background-size: contain;
+    background-repeat: no-repeat;
+    background-position: right center;
+    
+}
+
+.instance {
+    display: flex;
+    border-radius: 8px;
+pointer-events: none;
+    margin: 4px;
+    border-radius: 4px;
+    overflow: hidden;
+    padding: 20px;
+    z-index: 1;
+    flex-shrink: 0;
+    transition: box-shadow .03s linear;
+    position: relative;
+    width: 22vw;
+  max-width: 300px;
+  aspect-ratio: 1/1;
+  align-items: center;
+  justify-content: center;
+    transition: background .3s ease-in-out, transform .7s ease-in-out, box-shadow .3s ease-in-out;
+    will-change: transform;
+    transform-origin: center center;
+    animation: view .3s ease-in-out forwards;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.instance::before {
+    content: "";
+    background: var(--example-product);
+   width: 100%;
+   height: 90%;
+   right: 5%;
+   position: absolute;
+   
+   background-size: contain;
+   background-repeat: no-repeat;
+   background-position: right center;
+   z-index: 2;
+}
+
+@keyframes view {
+    100% {
+        opacity: 1;
+    }
+}
+
+.instance * {
+    pointer-events: auto;
+}
+
+
+
+.instance > div {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 2;
+    
+}
+
+.instance > section > div, .instance > section > div > img {
+    pointer-events: none !important;
+}
+
+.instance:hover {
+    z-index: 2;
+    transform: perspective(800px) rotateY(10deg) rotateX(-10deg);
+    background: rgba(255, 255, 255, .01);
+    box-shadow: 0 0 4px 0px rgba(0, 0, 0, 0.5);
+    
+}
+
+.instance > button {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    z-index: 3;
+    outline-color: var(--dunger-color);
+
+}
+
+.instance > button > svg {
+    fill: var(--dunger-color);
+}
+
+.delete {
+    animation: del .7s ease-in-out forwards;
+    opacity: 1;
+}
+
+@keyframes del {
+    100% {
+        opacity: 0;
+    }
+}
+
+
+.delete > div > img {
+    animation: delete .7s ease-in-out forwards;
+}
+
+@keyframes delete {
+    100% {
+        -webkit-filter: sepia(100%);
+        filter: sepia(100%);
+    }
+}

@@ -1,0 +1,323 @@
+.delete {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+}
+
+.buttons > button {
+    border-radius: 2px;
+    padding: 6px 18px;
+}
+
+
+.form {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    border-radius: inherit;
+}
+
+.form::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: .1;
+    background-image: var(--pallet-from-site);
+    background-repeat: repeat;
+    background-size: 120px 120px;
+    background-position: 15px 15px;  /* ← сдвиг на половину размера */
+    background: var(--global-color-link);
+    -webkit-mask: var(--pallet-from-site);
+    mask: var(--pallet-from-site);
+z-index: -1;
+    mask-position: 15px 15px;
+
+    -webkit-mask-size: 120px 120px;
+    mask-size: 120px 120px;
+    -webkit-mask-repeat: repeat;
+    pointer-events: none;
+}
+
+.left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 300px;
+    height: 100%;
+    border-radius: inherit;
+    position: relative;
+      min-height: 0;
+}
+
+.title {
+    padding: 8px;
+    background: var(--1nth-global-pallet);
+    border-radius: inherit;
+    box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, .6);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: inherit;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, .1);
+}
+
+
+
+.title span {
+    font-size: 10px;
+    font-family: var(--4nth-font);
+    font-weight: 300;
+    color: rgba(255, 255, 255, .7);
+}
+
+.title div {
+    width: 100%;
+}
+
+.title input {
+    font-size: 12px;
+    font-family: var(--2nth-font);
+}
+
+.title label {font-size: 10px;}
+
+.centerContent {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    gap: 4px;
+    flex: 1;
+    min-height: 0;
+    border-radius: inherit;
+}
+
+.isLast {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+}
+
+
+
+
+
+
+.image {
+    will-change: max-height, margin, opacity, height;
+    position: relative;
+    width: 280px;   
+    aspect-ratio: 16/9;
+    background: rgba(255, 255, 255, .1);
+    border-radius: inherit;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    margin: 4px 0px;
+}
+
+.isShow {
+  animation: shows .3s ease-in-out forwards, impulse 1s linear forwards;
+}
+
+@keyframes shows {
+    0% {
+        max-height: 0px;
+        margin: 0px;
+        opacity: 0;
+    }
+
+   100% {
+    max-height: 3000px;
+    margin: 4px 0px;
+    opacity: 1;
+   }
+}
+
+@keyframes impulse {
+    0% {
+        background: rgba(21, 234, 106, 0.4);
+    }
+    100% {
+        background: rgba(21, 234, 106, 0);
+    }
+}
+
+.image > button {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    z-index: 2;
+    padding: 6px;
+}
+
+.del {
+    animation: forDelete .3s linear forwards;
+}
+
+@keyframes forDelete {
+    50% {opacity: 0;}
+   100% {
+    padding: 0px 6px;
+    height: 0px;
+    margin: 0px;
+    opacity: 0;
+   }
+}
+
+.delPar {
+    animation: fdp .3s linear forwards;
+}
+
+@keyframes fdp {
+    50% {opacity: 0;}
+   100% {
+    padding: 0px 6px;
+    height: 0px;
+    margin: 0px;
+    opacity: 0;
+   }
+}
+
+
+.item {
+    will-change: max-height, margin, opacity, height;
+    width: 100%;
+    height: auto;
+    margin: 10px auto;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--1nth-global-pallet);
+    box-shadow: 0 4px 4px 0px rgba(0, 0, 0, .4);
+}
+
+
+
+.item .title {
+    padding-top: 12px;
+}
+
+
+
+.parametrTitle {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+
+
+.item > button:first-child, .parametrTitle button {
+    position: absolute;
+    display: flex;
+    flex-direction: row !important;
+    top: 5px;
+    right: 5px;
+    z-index: 2;
+    border-radius: 2px;
+}
+
+.item > button:first-child svg, .parametrTitle button svg {
+    fill: var(--global-neutral-color) !important;
+    stroke: var(--global-neutral-color) !important;
+}
+
+.parametrTitle button {
+    position: relative;
+    top: auto;
+    right: auto;
+}
+
+.last button {
+    border-radius: 2px;
+}
+
+.last button span {
+    color: var(--global-bg-color) !important;
+}
+
+.parametr {
+    will-change: max-height, margin, opacity, height, padding;
+    overflow: hidden;
+    position: relative;
+    border-radius: inherit;
+    padding: 6px;
+    width: 100%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.additional {
+    display: flex;
+    flex-direction: column;
+    border-radius: inherit;
+    overflow: hidden;
+    position: relative;
+    flex: 1;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.isLast {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    border-radius: inherit;
+    overflow: hidden;
+    position: relative;
+
+}
+
+.buttons {
+    position: absolute;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+    margin: 4px;
+    border-radius: inherit;
+    padding: 12px;
+    width: auto;
+    bottom: 6px;
+    right: 6px;
+}
+
+.buttons button {
+    padding: 10px !important;
+}
+
+.buttonsDel {
+    justify-content: center;
+    position: relative;
+}

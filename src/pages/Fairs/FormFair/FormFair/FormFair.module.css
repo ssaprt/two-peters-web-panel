@@ -1,0 +1,333 @@
+.root {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: calc(100% - 10px);
+    height: calc(100% - 10px);
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.left, .center {
+    height: auto;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .06);
+    border-radius: 10px;
+    box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, .8);
+    position: relative;
+    padding: 0px 10px;
+    padding-left: 0px;
+    
+}
+
+.scrollLeft {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    padding: 10px;
+    margin: 0 auto;
+}
+
+.section {
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    margin: 10px 0;
+}
+
+.section > span {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--global-neutral-color);
+    opacity: .7;
+    margin-bottom: 3px;
+    margin-left: 2px;
+}
+
+.section > div {
+    margin: 0px;
+    width: 100%;
+}
+
+.section > div > input {
+    
+    font-size: 12px;
+}
+
+.inline {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.inline > span {
+    flex: 1;
+}
+
+.inline > div {
+    width: 50px;
+}
+
+.overlayImgBlock {
+    box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, .8);
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    max-width: 225px;
+    margin: 10px auto !important;
+    position: relative;
+    border-radius: 4px;
+}
+
+.overlayImgBlock > div {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+
+.overlayImgBlock > div > img, .overlayImgBlock > div > video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+
+.section > button {
+    border-radius: 2px;
+    width: auto;
+    justify-content: start;
+}
+
+.section > button > svg {
+    width: 16px;
+}
+
+.center {
+    flex: 1;
+    width: 100%;
+    margin-left: 10px;
+    padding: 10px;
+}
+
+.title {
+    font-size: 14px;
+    color: var(--global-neutral-color);
+    font-family: var(--1nth-font);
+    border-radius: 2px;
+    width: 100%;
+    padding: 6px;
+    padding-left: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, .1);
+}
+
+.content {
+    width: 100%;
+    margin-top: 10px;
+    flex: 1;
+    background: var(--global-bg-color);
+ position: relative;
+ overflow: hidden;
+ border-radius: 2px;
+ display: flex;
+  flex-direction: column;
+  box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, .8);
+  gap: 6px;
+  max-height: 100%;
+ padding-right: 10px;
+}
+
+.content::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: .08;
+    background-image: var(--pallet-from-site) repeat;
+    background-size: 120px 120px;
+    background-position: center center;
+    -webkit-mask: var(--pallet-from-site);
+    mask: var(--pallet-from-site);
+    background-color: var(--global-neutral-color);
+    -webkit-mask-size: 120px 120px;
+    mask-size: 120px 120px;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.scroll {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+
+.buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.buttons > button {
+    padding: 10px 14px;
+    border-radius: 2px;
+}
+
+
+
+
+
+
+
+.previewOverlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-content: stretch;
+}
+
+.previewOverlay::before {
+    content: "";
+    left: 0;
+    top: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: .08;
+    background-image: var(--pallet-from-site) repeat;
+    background-size: 120px 120px;
+    background-position: center center;
+    -webkit-mask: var(--pallet-from-site);
+    mask: var(--pallet-from-site);
+    background-color: var(--global-neutral-color);
+    -webkit-mask-size: 120px 120px;
+    mask-size: 120px 120px;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.buttonClose {
+    position: absolute;
+    right: -60px;
+    bottom: calc(100% + 10px);
+}
+
+.buttonClose button {
+    border-radius: 50%;
+    padding: 10px;
+}
+
+
+.previewBodyScroll {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    overflow-y: auto;
+    min-height: 0;
+    padding: 20px;
+    flex-direction: column;
+    gap: 4px;
+    height: auto;
+    margin: 0 auto;
+}
+
+
+.previewTitle {
+    color: #e1e1e1;
+    font-size: 20px;
+    font-weight: 400;
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 0px;
+}
+
+.previewTitle::before {
+    content: "";
+    position: relative;
+    background-image: url("@/assets/icons/common/write-title.svg") no-repeat center center;
+    mask: url("@/assets/icons/common/write-title.svg");
+    background-color: #fff;
+    background-size: contain;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    width: 26px;
+    height: 26px;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.previewImgOverlay {
+    display: block;
+    box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, .8);
+    min-width: 400px;
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-radius: 4px;
+    
+}
+
+
+.previewImgOverlay div img, .previevImgOverlay  div video {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+}
+
+.contentPreview {
+    display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  align-content: stretch;
+  gap: 2px;
+}
+
+.tagPreview {
+    margin: 0px;
+    color: #fff;
+    font-family: "Open Sans", sans-serif;
+    
+}
+
+a.tagPreview, i.tagPreview, b.tagPreview, span.tagPreview,
+p.tagPreview, strong.tagPreview {
+    font-size: 14px;
+}
+
+.tagPreviewA {
+    text-decoration: underline;
+    color: var(--global-color-link);
+}
+
+.spacePreview {
+    height: 20px;
+    width: 100%;
+}

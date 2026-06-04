@@ -1,0 +1,11 @@
+.scrollBox {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow-y: auto;
+    flex-direction: column;
+    border-radius: inherit;
+    margin: 4px;
+    padding: 0px;
+}

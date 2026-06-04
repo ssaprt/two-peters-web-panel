@@ -1,0 +1,75 @@
+.button {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    position: relative;
+    text-decoration: none;
+    padding: 10px calc(var(--left-menu-default-width) * 0.31);
+    width: fit-content;
+    min-width: 100%;
+    user-select: none;
+    height: 40px;
+    background: none;
+    outline: none;
+    border: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: rgba(0, 0, 0, .1);
+}
+
+
+.button svg {
+    width: calc(var(--left-menu-default-width) * 0.38);
+    height: auto;
+    fill: var(--global-default-color-text);
+    pointer-events: none;
+}
+
+.button svg:last-of-type {
+    position: absolute;
+    right: 6px;
+}
+
+.button .divButtonUser {
+    margin-left: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-right: 8px;
+}
+
+.divButtonUser span, .divButtonUser p {
+    
+    font-weight: 400;
+    color: var(--global-default-color-text);
+}
+
+.divButtonUser span {
+    font-size: 14px;
+}
+
+.divButtonUser p {
+    font-size: 10px;
+    opacity: .7;
+    margin: 0px;
+}
+
+.button:hover svg {
+    fill: var(--global-color-link);
+}
+
+.button:hover span {
+    color: var(--global-color-link);
+}
+
+.button:hover svg:first-of-type {
+    animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(180deg);
+    }
+}

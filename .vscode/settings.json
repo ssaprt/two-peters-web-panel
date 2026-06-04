@@ -1,0 +1,17 @@
+{
+    "exportall.config.relExclusion": [
+        "/src"
+    ],
+    "exportall.config.folderListener": [
+        "/src"
+    ],
+
+        "typescript.preferences.includePackageJsonAutoImports": "auto",
+        "typescript.suggest.autoImports": true,
+        "javascript.suggest.autoImports": true,
+        "typescript.preferences.autoImportFileExcludePatterns": [
+            "**/node_modules/@ant-design/icons/lib/**"
+        ]
+      
+}
+

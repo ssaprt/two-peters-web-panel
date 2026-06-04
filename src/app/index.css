@@ -1,0 +1,53 @@
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+ 
+  margin: 0;
+  padding: 0;
+  background: inherit;
+}
+
+.wrapper {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+}
+
+.with-bg::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    opacity: .08;
+    background-image: var(--pallet-from-site) repeat;
+    background-size: 120px 120px;
+    background-position: center center;
+    mask-position: center center;
+    -webkit-mask: var(--pallet-from-site);
+    mask: var(--pallet-from-site);
+    background-color: var(--global-neutral-color);
+    -webkit-mask-size: 120px;
+    mask-size: 120px;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+    z-index: -1;
+}
+
+.scroll {
+   flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+}

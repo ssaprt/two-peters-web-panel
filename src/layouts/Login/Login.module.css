@@ -1,0 +1,612 @@
+.login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: #000;
+    min-height: 100vh; /* Занимает всю высоту экрана */
+    width: 100%; /* Занимает всю ширину */
+}
+
+.loginBox {
+    width: 300px;
+    height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0px;
+  padding: 20px;
+  padding-top: 0px;
+  background: var(--global-bg-color);
+  box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.5);
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  z-index: 2;
+ 
+}
+
+
+
+.h2 {
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 400;
+    text-align: center;
+    padding-top: 14px;
+    margin-top: 0px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    width: calc(100% + 40px);
+    left: -20px;
+
+}
+
+
+
+.bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 100vw;
+  height: 100%;
+  background: var(--global-bg-color);
+   pointer-events: none;
+   overflow: hidden;
+}
+
+
+
+.bg::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: .1;
+    background-image: var(--pallet-from-site);
+    background-repeat: repeat;
+    background-size: 120px 120px;
+    background-position: 15px 15px;  /* ← сдвиг на половину размера */
+    background: rgba(44,204,173, 1);
+    
+
+    -webkit-mask: var(--pallet-from-site);
+    mask: var(--pallet-from-site);
+
+    mask-position: 15px 15px;
+
+    -webkit-mask-size: 120px 120px;
+    mask-size: 120px 120px;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+
+
+
+
+
+
+.frame {
+  position: absolute;
+  transform: translate(var(--target-x), var(--target-y));
+  width: 120px;
+  height: 120px;
+  opacity: 0;
+}
+
+.view {
+  opacity: 1;
+  transition: opacity .3s ease-in-out;
+}
+
+.frame:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    background-image: var(--pallet-from-site);
+    background-repeat: repeat;
+    background-size: 120px 120px;
+    background-position: 15px 15px;  /* ← сдвиг на половину размера */
+    background: rgba(44,204,173, 1);
+    -webkit-mask: var(--pallet-from-site);
+    mask: var(--pallet-from-site);
+
+    mask-position: 15px 15px;
+
+    -webkit-mask-size: 120px 120px;
+    mask-size: 120px 120px;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+.start::before {
+  animation: isBefore 5s linear forwards;
+}
+
+@keyframes isBefore {
+  0% {
+    opacity: 0;
+  }
+
+
+  25% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+  }
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(44,204,173, 1);
+  z-index: 1;
+  opacity: 0;
+  transform: scaleY(1.6) scaleX(1.6);
+}
+
+.start::after {
+  animation: isAfter 5s linear forwards;
+}
+
+@keyframes isAfter {
+  0% {
+    opacity: 0;
+    transform: scaleY(1.6) scaleX(1.6);
+  }
+
+
+  25% {
+    opacity: .15;
+    transform: scaleY(1) scaleX(1);
+  }
+
+  75% {
+    opacity: .15;
+    transform: scaleY(1) scaleX(1);
+  }
+}
+
+
+
+
+
+.frame div:first-child {
+  position: absolute;
+  width: 162px;
+  height: 100%;
+  left: -21px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  
+}
+
+
+
+.frame div:last-child {
+  position: absolute;
+  width: 120px;
+  height: 162px;
+  top: -21px;
+  border-left: 1px solid rgba(255, 255, 255, .1);
+  border-right: 1px solid rgba(255, 255, 255, .1);
+}
+
+
+.frame div:first-child {
+  transform: scaleX(1) scaleY(1.6);
+}
+
+.frame div:last-child {
+  transform: scaleX(1.6) scaleY(1);
+}
+
+
+.start div:first-child {
+  animation: goStart 5s linear forwards;
+}
+
+
+
+
+@keyframes goStart {
+  0% {
+    transform: scaleX(1) scaleY(1.6);
+  }
+
+  25% {
+    transform: scaleX(1) scaleY(1);
+  }
+
+  75% {
+    transform: scaleX(1) scaleY(1);
+  }
+
+  100% {
+    transform: scaleX(1) scaleY(1.6);
+  }
+}
+
+.start div:last-child {
+  animation: go1Start 5s linear forwards;
+}
+
+@keyframes go1Start {
+  0% {
+    transform: scaleX(1.6) scaleY(1);
+  }
+
+  25% {
+    transform: scaleX(1) scaleY(1);
+  }
+
+  75% {
+    transform: scaleX(1) scaleY(1);
+  }
+
+  100% {
+    transform: scaleX(1.6) scaleY(1);
+  }
+}
+
+
+
+
+
+
+
+
+.divImageAndReload {
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  margin-top: 12px;
+}
+
+.imageDiv {
+  display: block;
+  width: 160px;
+  height: 30px;
+  overflow: hidden;
+  position: relative;
+  margin-right: 10px;
+}
+
+
+
+.loadingImage .imageDiv::before, .loading::before, .loadingImage .reload::before, .disabled::before {/*, .loadingImage::before */
+  content: '';
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  border-radius: 2px;
+  z-index: 120;
+  left: 0; top: 0;
+  background:
+        -o-linear-gradient(top left,rgba(38, 38, 38, .7) calc(50% - 120px),rgba(255,255,255,0.22) 50%,rgba(38, 38, 38, .7) calc(50% + 80px)) 
+        bottom right/calc(200% + 300px) calc(200% + 300px) 
+        rgba(44,204,173, .35);
+  background:
+        linear-gradient(to bottom right,rgba(38, 38, 38, .7) calc(50% - 120px),rgba(255,255,255,0.22) 50%,rgba(38, 38, 38, .7) calc(50% + 80px)) 
+        bottom right/calc(200% + 300px) calc(200% + 300px) 
+        rgba(44,204,173, .35);
+      -webkit-animation: ct8 1s linear infinite;
+  animation: ct8 1s linear infinite;
+  display: block;
+}
+
+/* .loadingImage .imageDiv::before {
+  border-radius: 24px;
+} */
+
+.loading::before {
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  border-radius: 4px;
+  left: -2px; top: -2.5px;
+}
+
+
+.reload {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  border-radius: 50%;
+  position: relative;
+  fill: rgba(44,204,173, 1);
+  stroke: rgba(44,204,173, 1);
+}
+
+.loadingImage .reload {
+  pointer-events: none;
+}
+
+
+
+.loadingImage .reload {
+  fill: rgba(255, 255, 255, 0);
+  stroke: rgba(255, 255, 255, 0);
+}
+
+.span {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .45);
+  width: 180px;
+  margin-top: 6px;
+}
+
+
+
+.fivePuzzleCaptcha {
+  margin: 0 auto;
+  margin-top: 10px;
+  margin-bottom: 6px;
+  width: auto;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  align-content: center;
+}
+
+
+
+@-webkit-keyframes ct8 {
+  100% {background-position: top left}
+}
+
+@keyframes ct8 {
+  100% {background-position: top left}
+}
+
+
+
+
+
+
+.isPuzzleCaptcha {
+          box-sizing: border-box;
+          font-family: "Open Sans", sans-serif;
+          font-weight: normal;
+  width: 34px; height: 34px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center; /* вертикально */
+  justify-content: center; /* горизонтально */
+  margin: 2px 2px;
+  font-weight: bold;
+  font-size: 44px;
+  -webkit-transition: .14s ease-in-out;
+  -o-transition: .14s ease-in-out;
+  transition: .14s ease-in-out;
+  color: #262626;
+  -webkit-transform: rotate(6deg);
+      -ms-transform: rotate(6deg);
+          transform: rotate(6deg);
+  background: rgba(44,204,173, 1);
+  cursor: pointer;
+  line-height: 26px;
+}
+
+
+
+
+.isPuzzleCaptcha:hover {
+  background: rgba(44,204,173, .45);
+}
+
+.loading .isPuzzleCaptcha {
+  -webkit-transform: rotate(-90deg);
+  -ms-transform: rotate(-90deg);
+      transform: rotate(-90deg);
+
+      font-size: 0px;
+      color: rgba(255, 255, 255, 0);
+      -webkit-transition: all .33s ease-in-out, transform .005s ease-in-out;
+  -o-transition: all .33s ease-in-out, transform .005s ease-in-out;
+  transition: all .33s ease-in-out, transform .005s ease-in-out;
+}
+
+
+
+.isPuzzleCaptcha.active {
+  background: rgba(44,204,173, .0);
+  font-size: 32px;
+  -webkit-animation: pulseUpUp .17s ease-in-out forwards;
+          animation: pulseUpUp .17s ease-in-out forwards;
+  color: rgba(44,204,173, 1);
+  pointer-events: none;
+}
+
+.warning .isPuzzleCaptcha {
+  background: var(--global-warning-color);
+  transition: .3s ease-in-out;
+}
+
+.warning .isPuzzleCaptcha.active {
+  background: none;
+  color: var(--global-warning-color);
+  transition: .3s ease-in-out;
+}
+
+.warning {
+  animation: warning .3s linear forwards;
+  -webkit-animation: warning .3s linear forwards;
+}
+
+@keyframes warning {
+  25% {
+    transform: translateX(10px) translateY(-1px);
+  }
+
+  40% {
+    transform: translateX(0px) translateY(0px);
+  }
+
+  55% {
+    transform: translateX(-10px) translateY(-1px);
+  }
+
+  65% {
+    transform: translateX(0px) translateY(0px);
+  }
+
+  80% {
+    transform: translateX(5px) translateY(-1px);
+  }
+
+  90% {
+    transform: translateX(0px) translateY(0px);
+  }
+
+  95% {
+    transform: translateX(-5px) translateY(-1px);
+  }
+
+  100% {
+    transform: translateX(0px) translateY(0px);
+  }
+}
+
+
+
+
+
+@-webkit-keyframes pulseUpUp {
+  0% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+  }
+
+  20% {
+    -webkit-transform: scale(.4);
+            transform: scale(.4);
+  }
+
+
+  80% {
+    -webkit-transform: scale(1.1);
+            transform: scale(1.1);
+  }
+
+  100% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+  }
+}
+
+@keyframes pulseUpUp {
+  0% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+  }
+
+  20% {
+    -webkit-transform: scale(.4);
+            transform: scale(.4);
+  }
+
+
+  80% {
+    -webkit-transform: scale(1.1);
+            transform: scale(1.1);
+  }
+
+  100% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+  }
+}
+
+
+.loginButton {
+  position: relative;
+  margin: 0 auto;
+  margin-top: 20px;
+  width: 90%;
+}
+
+.loginButton button {
+  border-radius: 2px;
+  width: 100%;
+  border-color: rgba(44,204,173, .35);
+  color: rgba(44,204,173, .65);
+  padding: 10px 0px;
+  background: rgba(44,204,173, .15);
+  border: 1px solid rgba(44,204,173, .35);
+  font-size: 16px !important;
+}
+
+.loginButton button:hover {
+ background: rgba(44,204,173, .25);
+  color: rgba(44,204,173, .85);
+}
+
+.loginButton button::before {
+
+  outline-color: rgba(44,204,173, 1);
+
+}
+
+.disabled {
+  pointer-events: none;
+}
+
+
+.loginButton::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 0px;
+  height: 0px;
+  border-radius: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  z-index: 1;
+}
+
+.loginButton:hover::after {
+  transition: 0.13s;
+  width: 100%;
+  height: 98%;
+  border-radius: 0%;
+}
+
+
+
+.boxError {
+  max-width: max-content;
+  padding: 4px;
+  height: 30px;
+  user-select: none;
+  color: #d3e29d;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 6px;
+}

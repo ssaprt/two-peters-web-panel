@@ -1,0 +1,409 @@
+.datePicker, .datePicker:hover {
+    width: 100%;
+    background: var(--global-bg-color);
+    border-color: var(--global-color-link);
+    color: var(--global-color-link);
+    cursor: pointer;
+    border-radius: 2px;
+  }
+
+  .datePicker:hover {
+    box-shadow: inset 0px 0px 6px 0px var(--global-color-link);
+  }
+  
+  .calendarIcon {
+    font-size: 14px;
+    transition: color 0.3s;
+    color: var(--global-color-link);
+  }
+
+
+
+  .datePicker :global(.ant-picker-input input::placeholder) {
+    color: var(--global-color-link);
+    opacity: 1;
+    transition: color 0.3s;
+  }
+  
+  .datePicker:hover .calendarIcon {
+    opacity: .7;
+  }
+
+/* Когда дата ВЫБРАНА - делаем иконку календаря бледнее */
+.datePicker :global(.ant-picker-input.ant-picker-input-active) .calendarIcon,
+.datePicker :global(.ant-picker-input.ant-picker-input-focused) .calendarIcon {
+  color: var(--global-color-link);  /* Меняем на нужный цвет */
+  opacity: 0.5;    /* Делаем полупрозрачной */
+  transform: scale(0.9);  /* Немного уменьшаем */
+}
+
+/* ===== ИКОНКА ОЧИСТКИ (Clear Icon) ===== */
+.datePicker :global(.ant-picker-clear) {
+  background: transparent;
+  color: var(--global-color-link);
+  font-size: 14px;
+  transition: all 0.3s;
+  opacity: 0;
+  z-index: 1;  /* Поверх иконки календаря */
+}
+
+/* Показываем крестик при наведении на всё поле */
+.datePicker:hover :global(.ant-picker-clear) {
+  opacity: 0.9;
+}
+
+/* Или когда поле в фокусе */
+.datePicker :global(.ant-picker-focused) .ant-picker-clear {
+  opacity: 0.9;
+}
+
+/* При наведении на крестик */
+.datePicker :global(.ant-picker-clear:hover) {
+  color: var(--global-color-link);
+  opacity: 1;
+}
+
+
+/* Контейнер для иконок справа */
+.datePicker :global(.ant-picker-input) {
+  position: relative;
+  
+}
+
+/* Позиционирование иконок */
+.datePicker :global(.ant-picker-suffix) {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+
+/* Стили когда open = true */
+.datePicker.open {
+    border-color: var(--global-color-link);
+    background-color: var(--global-bg-color);
+  }
+  
+  .datePicker.open :global(.ant-picker-input input) {
+    color: var(--global-color-link);
+  }
+  
+  .datePicker.open :global(.ant-picker-input input::placeholder) {
+    color: var(--global-color-link) !important;
+    opacity: 0.8;
+  }
+  
+  .datePicker.open :global(.ant-picker-suffix) {
+    opacity: 0;
+  }
+  
+  .datePicker.open :global(.ant-picker-clear) {
+    color: var(--global-color-link) !important;
+    opacity: 1;
+  }
+
+
+
+  /* ===== POPUP - ТОЛЬКО НЕОБХОДИМОЕ ===== */
+.customPopup {
+    /* Только внешние стили - не трогаем внутреннюю логику */
+  background: transparent !important;
+    
+    
+  }
+
+  
+
+
+  .customPopup :global(.ant-picker-panel-container) {
+    background: var(--global-bg-color);
+    border: 1px solid var(--global-color-link);
+    overflow: hidden;
+    border-radius: 8px;
+    margin-left: -3px !important;
+  }
+
+  .customPopup.open :global(.ant-picker-panel-container) {
+    margin-left: -3px !important;
+  }
+
+
+  .customPopup :global(.ant-picker-date-panel) {
+    background: var(--global-bg-color);
+    overflow: hidden;
+  }
+  
+  /* Заголовок - только цвета */
+  .customPopup :global(.ant-picker-header) {
+    background: var(--global-bg-color) !important;
+    border: 1px solid var(--global-color-link);
+    box-shadow: inset 0 1px 0 0 var(--global-color-link);
+    border-radius: 8px !important;
+    margin-top: 10px;
+    width: calc(100% - 20px);
+    margin-left: 10px;
+  }
+
+  .customPopup :global(.ant-picker-body) {
+    background: var(--global-bg-color);
+  }
+  
+  .customPopup :global(.ant-picker-header button) {
+    color: var(--global-color-link) !important;
+  }
+
+  .customPopup :global(.ant-picker-header-view) {
+    color: var(--global-color-link) !important;
+  }
+  
+  .customPopup :global(.ant-picker-header button:hover) {
+    color: white !important;
+    opacity: 0.8;
+  }
+  
+  .customPopup :global(.ant-picker-cell .ant-picker-cell-inner), 
+  .customPopup :global(.ant-picker-time-panel-column) {
+    color: var(--global-color-link) !important;
+    transition: all 0s ease-in-out !important;
+  }
+
+  .customPopup :global(.ant-picker-body .ant-picker-content thead tr) {
+    border-bottom: 1px solid var(--global-color-link);
+  }
+
+  .customPopup :global(.ant-picker-body .ant-picker-content thead tr th) {
+    color: var(--global-color-link) !important;
+  }
+
+  
+  
+  /* Ячейки - только цвета */
+  .customPopup :global(.ant-picker-cell:hover .ant-picker-cell-inner) {
+    background-color: var(--global-color-link) !important;
+    color: var(--global-bg-color) !important;
+    transition: all 0s ease-in-out !important;
+  }
+
+
+  
+  .customPopup :global(.ant-picker-cell-selected .ant-picker-cell-inner) {
+    background: var(--success-color) !important;
+    color: white !important;
+    transition: all 0s ease-in-out !important;
+  }
+
+ 
+  
+  .customPopup :global(.ant-picker-cell-today .ant-picker-cell-inner) {
+    border: 1px solid var(--global-color-link) !important;
+    outline: none !important;
+    color: var(--global-color-link) !important;
+  }
+
+  /* Вариант 3: Сегодняшний день, но с индикацией выбора */
+.customPopup :global(.ant-picker-cell-selected.ant-picker-cell-today .ant-picker-cell-inner) {
+    background: var(--success-color) !important;
+    color: white !important;
+    position: relative !important;
+    border: none !important;
+    outline: 1px solid var(--success-color) !important;
+    outline-offset: 3px;
+  }
+  
+
+
+  .customPopup :global(.ant-picker-cell-selected .ant-picker-cell-today .ant-picker-cell-inner) {
+    border: none !important;
+  }
+
+  .customPopup :global(.ant-picker-cell-today .ant-picker-cell-inner::before) {
+    border: none !important;
+  }
+
+
+  
+  /* Футер */
+  .customPopup :global(.ant-picker-footer) {
+    border-top: none !important;
+    box-shadow: -2px -2px 2px -2px var(--global-color-link) !important;
+    z-index: 999 !important;
+    background: transparent !important;
+    border-radius: 0 0 16px 16px !important;
+    color: red !important;
+    padding: 4px;
+  }
+  
+  .customPopup :global(.ant-picker-now-btn) {
+    color: var(--global-color-link) !important;
+   
+    padding: 2px 6px !important;
+    border-radius: 24px;
+    line-height: normal !important;
+  }
+  
+  .customPopup :global(.ant-picker-now-btn:hover) {
+    color: var(--success-color) !important;
+  }
+
+
+  /* ===== TIME PICKER ===== */
+
+/* Общий контейнер времени */
+.customPopup :global(.ant-picker-time-panel) {
+  background: var(--global-bg-color);
+}
+
+/* Колонки (часы / минуты / секунды) */
+.customPopup :global(.ant-picker-time-panel-column) {
+  background: var(--global-bg-color);
+  border-right: 1px solid var(--global-color-link);
+}
+
+/* Убираем бордер у последней колонки */
+.customPopup :global(.ant-picker-time-panel-column:last-child) {
+  border-right: none;
+}
+
+/* Элемент времени */
+.customPopup :global(.ant-picker-time-panel-cell) {
+  color: var(--global-color-link);
+  margin-top: 2px !important;
+}
+
+/* Hover */
+.customPopup :global(.ant-picker-time-panel-cell:hover) {
+  background: var(--global-color-link) !important;
+  border-radius: 4px !important;
+  color: var(--global-bg-color) !important;
+}
+
+/* ===== SELECTED TIME (FIX) ===== */
+
+.customPopup :global(.ant-picker-time-panel-cell-selected .ant-picker-time-panel-cell-inner) {
+  background: var(--success-color) !important;
+  color: var(--global-bg-color) !important;
+  width: 100% !important;
+}
+
+/* Активный (в момент скролла/выбора) */
+.customPopup :global(.ant-picker-time-panel-cell-selected:hover .ant-picker-time-panel-cell-inner) {
+  background: var(--success-color) !important;
+  color: var(--global-bg-color) !important;
+}
+
+/* Иногда AntD добавляет active */
+.customPopup :global(.ant-picker-time-panel-cell-active .ant-picker-time-panel-cell-inner) {
+  background: var(--success-color) !important;
+  color: var(--global-bg-color) !important;
+}
+/* Текст внутри ячейки */
+.customPopup :global(.ant-picker-time-panel-cell-inner) {
+  color: inherit !important;
+}
+
+/* Активная колонка (скролл) */
+.customPopup :global(.ant-picker-time-panel-column-active) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Скроллбар (опционально) */
+.customPopup :global(.ant-picker-time-panel-column)::-webkit-scrollbar {
+  width: 4px;
+}
+
+.customPopup :global(.ant-picker-time-panel-column)::-webkit-scrollbar-thumb {
+  background: var(--global-color-link);
+  border-radius: 4px;
+}
+
+
+/* ===== HIDE SCROLLBAR (TIME PICKER) ===== */
+
+.customPopup :global(.ant-picker-time-panel-column) {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.customPopup :global(.ant-picker-time-panel-column::-webkit-scrollbar) {
+  display: none; /* Chrome / Safari */
+}
+
+/* ===== OK BUTTON ===== */
+
+.customPopup :global(.ant-picker-ok button) {
+  background: var(--success-color) !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 6px;
+  padding: 4px 10px !important;
+  height: auto;
+  line-height: normal;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+/* hover */
+.customPopup :global(.ant-picker-ok button:hover) {
+  background: var(--global-color-link) !important;
+  color: var(--global-bg-color) !important;
+}
+
+/* active (нажатие) */
+.customPopup :global(.ant-picker-ok button:active) {
+  transform: scale(0.95);
+}
+
+/* disabled */
+.customPopup :global(.ant-picker-ok button[disabled]) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.customPopup :global(.ant-picker-footer) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.customPopup :global(.ant-picker-time-panel-column) {
+  padding-right: 0 !important;
+}
+
+.customPopup :global(.ant-picker-time-panel) {
+  display: flex;
+}
+
+.customPopup :global(.ant-picker-time-panel-column) {
+  flex: 1;
+  width: auto !important;
+  min-width: 0;
+  padding-right: 0 !important;
+}
+
+.customPopup :global(.ant-picker-time-panel-column) {
+  width: 62px !important;
+  margin: 4px 0px !important;
+}
+
+.customPopup :global(.ant-picker-time-panel .ant-picker-content) {
+  width: 100% !important;
+  display: flex;
+}
+
+.customPopup :global(.ant-picker-time-panel) {
+  width: 100% !important;
+}
+
+.customPopup :global(.ant-picker-time-panel .ant-picker-content) {
+  display: flex;
+  justify-content: stretch;
+}
+
+.customPopup :global(.ant-picker-dropdown .ant-picker-panel > .ant-picker-time-panel) {
+  padding-top: 0 !important;
+}
+

@@ -1,0 +1,28 @@
+.title {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+    border-radius: 6px;
+    user-select: none;
+    margin: 6px;
+    padding-left: 6px;
+    margin-bottom: 0px;
+    min-height: 30px;
+    background: var(--1nth-global-pallet);
+    box-shadow:  0px 0px 6px 0px rgba(0, 0, 0, .6);
+}
+
+.title > span {
+    font-size: 12px;
+    font-family: var(--4nth-font);
+    font-weight: 300;
+    color: rgba(255, 255, 255, .7);
+    margin-left: 4px;
+}
+
+.title > button {
+    border-radius: 4px !important;
+}

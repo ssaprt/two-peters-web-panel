@@ -1,0 +1,141 @@
+.section {
+    display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: stretch;
+  align-content: center;
+  padding: 2px 0px;
+  user-select: none;
+
+  border-radius: 4px;
+  margin: 4px 0;
+
+}
+
+
+.titleSection, .permissionsBlock, .typeRole {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    align-content: center;
+}
+
+.titleSection span, .titleSection p, .iterationPermissions span  {
+    font-size: 12px;
+    margin-right: 2px;
+}
+
+.titleSection > p {
+    
+    margin-left: 4px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    /* padding: 4px 10px;
+    border: 2px inset var(--global-neutral-color);
+    background: var(--global-bg-color);
+    border-radius: 40px;
+    box-shadow: inset 2px 2px 4px -2px black; */
+}
+
+.section > span {
+    font-weight: 500;
+    font-size: 12px;
+    padding: 12px;
+    margin-bottom: 4px;
+    color: var(--global-neutral-color);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .05);
+  }
+
+
+.iterationPermissions {
+    display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  align-content: stretch;
+  height: 26px;
+  padding: 2px 12px;
+  margin: 2px 0;
+  border-radius: 2px;
+}
+
+.typePermissions, .typeRole span {
+    margin: 0 2px;
+    font-size: 12px;
+    
+}
+
+.typePermissions {
+    color: red;
+}
+
+.typePermissions.active {
+    color: var(--success-color);
+}
+
+.typePermissions:first-of-type {
+    margin-left: 4px;
+}
+
+.typeRole span {
+    color: rgb(70, 247, 70);
+}
+
+.fio {
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-right: 2px;
+    transition: box-shadow .13s linear, background .13s linear, padding .13s linear;
+}
+
+.editableFio {
+    background: rgba(255, 255, 255, .2);
+    outline: none;
+    box-shadow: inset 0px -2px 5px 0px rgba(0, 0, 0, .2);
+}
+
+
+
+.forButton {
+    display: flex;
+    flex-direction: row;
+    transform: rotateX(0deg);
+    opacity: 1;
+    transition: margin .13s linear, transform .13s ease-out, opacity .13s ease-out;
+}
+
+.forButton.hidden {
+    transform: rotateX(90deg);
+    opacity: 0;
+    transition: margin .13s linear, transform .13s ease-out, opacity .13s ease-out;
+}
+
+.modalButtons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    align-items: center;
+    align-content: center;
+    padding: 2px 0px;
+    user-select: none;
+}
+
+.modalButtons {
+    display: flex;
+    justify-content: center;
+    margin: 10px auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    align-content: center;
+}
+
+.modalButtons button {
+    padding: 6px 12px;
+}

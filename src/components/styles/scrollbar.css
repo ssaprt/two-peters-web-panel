@@ -1,0 +1,10 @@
+/* Для всего сайта */
+html * {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE и Edge */
+  }
+  
+  html *::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+  

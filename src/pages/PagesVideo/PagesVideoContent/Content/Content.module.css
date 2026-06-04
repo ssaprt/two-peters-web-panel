@@ -1,0 +1,197 @@
+
+.overlayHeader {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    flex: 1;
+}
+
+.hSpan {
+    font-size: 14px;
+    font-family: var(--2nth-font);
+    font-weight: 400;
+    color: rgba(255, 255, 255, .45);
+    user-select: none;
+}
+
+.typeUI {
+    position: relative;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    margin: 4px auto;
+    margin-left: 10px;
+}
+
+.typeUI span {
+    font-size: 11px;
+    color: rgba(255, 255, 255, .45);
+    margin-right: 12px;
+    font-family: var(--2nth-font);
+    user-select: none;
+}
+
+.svg {
+    width: 20px;
+    height: 20px;
+    position: relative;
+    fill: rgba(255, 255, 255, .4);
+    cursor: pointer;
+}
+
+.svg:hover {
+    fill: rgba(255, 255, 255, .8);
+    transform: scaleX(1.1);
+    transition: fill .2s ease-in-out, transform .2s ease-in-out;
+}
+
+.svg.active {
+    fill: var(--global-color-link);
+    pointer-events: none;
+    animation: pulse .3s ease-in-out;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.contentOverlay {
+    position: relative;
+}
+
+
+
+
+/* FRAME */
+.frame {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  position: relative;
+  margin: 20px auto;
+  width: 1000px;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 4px;
+  user-select: none;
+  box-shadow: 
+            0px 0px 5px 0px rgba(0, 0, 0, .55);
+  border: 3px solid rgba(255, 255, 255, .2);
+  background: black;
+  --transition: opacity .3s ease-in-out, width .3s ease-in-out, height .3s ease-in-out, border-radius .3s ease-in-out, box-shadow .3s ease-in-out;
+  transition: var(--transition);
+}
+
+.frame.smart {
+    width: 248px;
+    height: 486px;
+    border-radius: 14px;
+}
+
+
+.urlBox {
+    position: relative;
+    height: 40px;
+    background: rgba(255, 255, 255, .2);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 10px;
+}
+
+.iconTop {
+    width: 20px;
+    height: 20px;
+    fill: rgba(255, 255, 255, .4);
+    cursor: pointer
+}
+
+.save:hover, .cancel:hover, .edit:hover {
+    opacity: .8;
+}
+
+.save {
+    fill: var(--success-color);
+}
+
+.cancel {
+    fill: var(--danger-color);
+}
+
+.edit {
+    fill: var(--global-color-link);
+}
+
+.url {
+    border: 1px solid rgba(255, 255, 255, .3);
+    background: rgba(255, 255, 255, .05);
+    color: rgba(255, 255, 255, .4);
+    padding: 4px 8px;
+    border-radius: 24px;
+    font-size: 12px;
+    font-family: var(--2nth-font);
+    flex: 1;
+    display: flex;
+    justify-content: stretch;
+    position: relative;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.page {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.url.smart {
+    justify-content: center;
+}
+
+.protocol, .domainZone {
+    transform: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.protocol.smart, .domainZone.smart {
+    width: 0px;
+    opacity: 0;
+}
+
+
+.body {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: var(--global-bg-color);
+}
+
+
+.changeButtons {
+    position: absolute;
+    z-index: 200;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, .55);
+    backdrop-filter: blur(2px);
+    border-radius: 24px;
+}

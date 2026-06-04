@@ -1,0 +1,335 @@
+.body {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: normal;
+  align-items: stretch;
+  align-content: stretch;
+}
+
+.leftColumn {
+    max-height: 100%;
+    min-height: 100%;
+    
+
+    position: relative;
+  
+    padding: 10px;
+    padding-top: 0px;
+    padding-right: 2px;
+
+    /* background: #212121; */
+    border: 1px solid rgba(41, 37, 37, 0.2);
+    border-radius: 10px;
+    box-shadow: 4px 0px 4px 0px rgba(0, 0, 0, .2);
+}
+
+.scrollLeftColumn {
+    position: relative;
+    overflow-y: auto;
+    max-height: 100%;
+    min-height: 100%;
+    height: auto;
+}
+
+.sectionLeftColumn {
+    display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: normal;
+  align-items: flex-start;
+  align-content: stretch;
+  margin: 5px 2px;
+}
+
+.switch {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    align-content: stretch;
+    margin: 8px 0;
+    background: var(--global-bg-color);
+    padding: 4px 8px;
+}
+
+.sectionLeftColumn > div {
+
+    margin: 0;
+}
+
+.sectionLeftColumn > div > input {
+    font-size: 12px;
+    font-weight: 300;
+}
+
+.sectionLeftColumn > span {
+    margin-left: 2px;
+    margin-bottom: 1px;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--global-neutral-color);
+    opacity: .7;
+}
+
+
+.sectionButtons {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    justify-content: end;
+
+}
+
+.sectionButtons button {
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+.sectionButtons button svg {
+    margin-right: 4px;
+}
+
+
+.centerColumn {
+    display: flex;
+    flex-direction: column;
+    padding-top: 10px;
+    max-height: 100%;
+    min-height: 100%;
+    height: auto;
+    overflow-y: auto;
+    padding-bottom: 10px;
+}
+
+.imageSection {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    width: 300px;
+    height: auto;
+    margin-left: 15px;
+    /* border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 10px; */
+
+}
+
+
+.image {
+    overflow: hidden;
+    --bg-image: ;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+
+
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border-radius: 8px;
+    background-image: var(--bg-image);
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin-top: 10px;
+ 
+}
+
+.image::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .25);
+    z-index: 2;
+}
+
+.image > div:first-of-type {
+    display: block;
+    z-index: 3;
+    height: 100%;
+    box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.4);
+    
+}
+
+.image> div > img {
+    position: absolute;
+    right: 5%;
+    top: 5%;
+    height: 90% !important;
+    width: auto !important;
+    object-fit: contain;
+    border: 1px dashed rgba(255, 255, 255, .4);
+}
+
+    .sub {
+        z-index: -1;
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sub img {
+    object-fit: cover;
+  }
+
+
+.image > span {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    text-transform: uppercase;
+    font-family: var(--title-font);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--global-color-link);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.label {
+    position: relative;
+    width: 100%;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: rgba(255, 255, 255, .03);
+    box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.4);
+    color: var(--global-color-link);
+    text-align: center;
+    cursor: pointer;
+    padding: 8px 12px;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.label:hover {
+    opacity: .8;
+}
+
+
+
+.hr {
+    width: 100%;
+    height: 1px;
+    border: none;
+    
+    background: rgba(255, 255, 255, .08);
+    box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.4);
+    margin-left: 15px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+}
+
+
+
+.sertificate {
+
+   
+    display: flex;
+
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: normal;
+    align-items: center;
+    align-content: center;
+    padding: 0px;
+}
+
+.sertificateSpan {
+    font-size: 12px;
+    color: var(--global-color-link);
+}
+
+
+
+.rightCollumn {
+    margin-left: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px ;
+    border-radius: 12px;
+    max-width: 320px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 10px;
+    box-shadow: -4px 0px 4px 0px rgba(0, 0, 0, .2);
+}
+
+.descriptionHeader {
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, .1);
+    font-size: 14px;
+    font-family: var(--4nth-font);
+    font-weight: 300;
+    border-radius: 4px;
+    color: var(--global-neutral-color);
+}
+
+
+
+
+.preLastColumn {
+    margin-left: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 10px ;
+    border-radius: 12px;
+    width: 320px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 10px;
+    box-shadow: -4px 0px 4px 0px rgba(0, 0, 0, .2);
+}
+
+.preLastColumn > button {
+    width: 100%;
+    margin: 6px auto;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 14px;
+    align-items: center;
+    font-family: var(--4nth-font);
+    color: var(--global-color-link);
+}
+
+
+.preLastColumn > button > svg {
+    width: 26px;
+    height: 26px;
+    margin-right: 6px;
+}
+
+.listAwards {
+    width: 300px;
+    flex: 1;
+    margin-top: 6px;
+    min-height: 0;
+}
+
+.listAwards > button {
+    border-radius: 2px;
+    padding: 4px;
+    font-family: var(--3nth-font);
+    position: absolute;
+    right: 14px;
+    top: 9px;
+}
+
+.listAwards > button > svg {
+    width: 18px;
+    height: 18px;
+}
