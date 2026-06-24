@@ -1,11 +1,11 @@
-import { observer } from "mobx-react-lite";
-import styles from "./FormEditProduct.module.css";
-import { CategoriesStore, categoriesStore } from "@/stores/CategoriesStore";
-import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
 import { EditButton } from "@/components/button/SaveEditCancel/EditButton";
+import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
 import { DefaultReference } from "@/components/reference/DefaultReference/DefaultReference";
-import { FormValues } from "./Form.inrerface";
+import { CategoriesStore, categoriesStore } from "@/stores/CategoriesStore";
+import { observer } from "mobx-react-lite";
 import { useFormContext, useWatch } from "react-hook-form";
+import { FormValues } from "./Form.inrerface";
+import styles from "./FormEditProduct.module.css";
 
 interface CenterColumnProps {
   imageSrc: string;
@@ -45,7 +45,7 @@ export const CenterColumn = observer(
                 Заменить изображение
               </label>
               <input
-                accept="image/png, image/webp"
+                accept="image/png, image/webp image/jpeg"
                 type="file"
                 id={`image-wine-${product?.id}`}
                 onChange={productChange}
@@ -68,7 +68,7 @@ export const CenterColumn = observer(
               margin: "4px 0px",
             }}
           >
-            <p>1. Только формат .png или .webp.</p>
+            <p>1. Только формат .png, .jpg, .webp.</p>
             <p>2. Размер не должен превышать 50MB.</p>
             <p>
               3. Соотношение сторон =~ 1(ш) x 3,55(в). Это лучшее соотношение сторон для одинакового

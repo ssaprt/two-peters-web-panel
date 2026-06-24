@@ -1,15 +1,16 @@
+import { ProductProps } from "@/stores/EditAndAddProductStore";
+import { productsStore } from "@/stores/ProductsStore";
+import { productsSearcherStore } from "@/stores/SearcherStore";
 import { useEffect } from "react";
 import { useBreadCrumbsProducts } from "../BreadCrumbs/useBreadCrumbsProducts";
-import { Product, productsStore } from "@/stores/ProductsStore";
-import { productsSearcherStore } from "@/stores/SearcherStore";
 
 export const useProductContent = () => {
   const breadCrumbs = useBreadCrumbsProducts();
 
-  const { filterList: fl } = productsSearcherStore;
+  const { filterList } = productsSearcherStore;
   useEffect(() => {
-    breadCrumbs.setItems<Product>(fl);
-  }, [fl, breadCrumbs.setItems, productsStore.productsList.length]);
+    breadCrumbs.setItems<ProductProps>(filterList);
+  }, [filterList, breadCrumbs.setItems, productsStore.productsList.length]);
 
   return {
     breadCrumbs,

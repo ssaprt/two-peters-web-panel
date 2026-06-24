@@ -9,7 +9,9 @@ export type ListItem =
   | "HARVEST"
   | "AWARDS"
   | "COLOR"
-  | "DEGREE";
+  | "DEGREE"
+  | "FAIRS"
+  | "REVIEWS";
 export type SortDirection = "asc" | "desc" | null;
 
 export type Item = {

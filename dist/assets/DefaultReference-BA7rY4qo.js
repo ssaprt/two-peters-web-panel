@@ -1,0 +1,2 @@
+import{v as s}from"./vendor-react-B-NBVn__.js";import{k as e}from"./index-C0n67W7K.js";var r="_reference_vlhut_1",i="_info_vlhut_33",a="_body_vlhut_85",c=s();const l=({title:s="Информация",children:l,icon:n,...d})=>(0,c.jsxs)("div",{...d,className:r,children:[(0,c.jsxs)("div",{className:i,children:[n||(0,c.jsx)(e,{}),(0,c.jsx)("span",{children:s})]}),(0,c.jsx)("div",{className:a,children:l})]});export{l as t};
+//# sourceMappingURL=DefaultReference-BA7rY4qo.js.map

@@ -1,13 +1,13 @@
-import styles from "./ContentTourGeneralPage.module.css";
-import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
-import { tourGeneralPage } from "@/stores/TourGeneralPage";
-import { useImagePreview } from "@/hooks/useImagePreview";
-import { observer } from "mobx-react-lite";
-import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
-import { DownloadOutlined } from "@ant-design/icons";
 import IconReturn from "@/assets/icons/common/return.svg?react";
-import { useEffect } from "react";
+import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
+import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
 import { TextAreaWithScrollBar } from "@/components/textarea/TextAreaWithScrollBar/TextAreaWithScrollBar";
+import { useImagePreview } from "@/hooks/useImagePreview";
+import { tourGeneralPage } from "@/stores/TourGeneralPage";
+import { DownloadOutlined } from "@ant-design/icons";
+import { observer } from "mobx-react-lite";
+import { useEffect } from "react";
+import styles from "./ContentTourGeneralPage.module.css";
 
 interface Props {
   id: number;
@@ -46,7 +46,7 @@ export const ElementImageWithContent = observer(
                 <input
                   id={`${id}`}
                   type="file"
-                  accept="image/png, image/webp"
+                  accept="image/png, image/webp, image/jpeg"
                   onChange={(e) => change(e)}
                   hidden
                 />

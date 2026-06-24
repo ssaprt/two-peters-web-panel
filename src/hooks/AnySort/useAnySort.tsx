@@ -1,5 +1,5 @@
-import { useCallback, useState } from "react";
 import { AnySortProps, Item, ListItem, SortDirection, SortState } from "@/types/AnySortTypes";
+import { useCallback, useState } from "react";
 
 export const useAnySort = ({ arraySort, returnSort }: Omit<AnySortProps, "whoSort">) => {
   const [sortState, setSortState] = useState<SortState>({ field: null, direction: null });
@@ -68,10 +68,18 @@ export const useAnySort = ({ arraySort, returnSort }: Omit<AnySortProps, "whoSor
             break;
 
           case "AWARDS":
+          case "FAIRS":
+          case "REVIEWS":
             //eslint-disable-next-line
             sorted.sort((a: any, b: any) => {
-              const valA = a[item.name_field]?.length || 0;
-              const valB = b[item.name_field]?.length || 0;
+              // Получаем значения
+              const fieldA = a[item.name_field];
+              const fieldB = b[item.name_field];
+
+              // Проверяем, что это массив
+              const valA = Array.isArray(fieldA) ? fieldA.length : typeof fieldA === "number" ? fieldA : 0;
+              const valB = Array.isArray(fieldB) ? fieldB.length : typeof fieldB === "number" ? fieldB : 0;
+
               const comparison = valA - valB;
               return newDirection === "desc" ? -comparison : comparison;
             });

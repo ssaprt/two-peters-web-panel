@@ -1,6 +1,7 @@
 import { breadCrumbsTours } from "@/stores/BreadCrumbsStorage";
 import { toursSearcherStore } from "@/stores/SearcherStore";
-import { Tour, toursStore } from "@/stores/ToursStore";
+import { toursStore } from "@/stores/ToursStore";
+import { TourDTO } from "@/types/ToursTypes";
 import { useEffect } from "react";
 
 export const useBreadCrumbsTours = () => {
@@ -8,8 +9,8 @@ export const useBreadCrumbsTours = () => {
   const { filterList } = toursSearcherStore;
 
   useEffect(() => {
-    breadCrumbs.setItems<Tour>(filterList);
-    //eslint-disable-next-line
+    breadCrumbs.setItems<TourDTO>(filterList);
+
     breadCrumbs.setItemsPerPage = 4;
   }, [filterList, breadCrumbs.setItems, toursStore.tours.length]);
 

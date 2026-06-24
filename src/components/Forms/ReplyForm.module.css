@@ -1,0 +1,17 @@
+.inputBox {
+    overflow: hidden;
+}
+
+.buttonSend {
+    display: flex;
+
+    position: relative;
+}
+
+.buttonSend button {
+    border-radius: 4px !important;
+    gap: 10px;
+    padding: 6px 12px !important;
+    flex-direction: row-reverse !important;
+    justify-content: space-between;
+}

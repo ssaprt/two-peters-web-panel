@@ -1,10 +1,11 @@
-import { makeAutoObservable, runInAction } from "mobx";
-import { TourismBlock, TourDTO } from "@/types/ToursTypes";
 import { universalServices } from "@/services/UniversalServices";
-import { WaitingUtils } from "./WaitingUtils";
+import { Review } from "@/types/Reviews";
+import { TourDTO, TourismBlock } from "@/types/ToursTypes";
+import { addNotification } from "@/utils/addNotification";
+import { makeAutoObservable, runInAction } from "mobx";
 import { tourContentState } from "./ComponentsState/ToursContentState";
 import { LoadableMixIn } from "./LoadableMixIn";
-import { addNotification } from "@/utils/addNotification";
+import { WaitingUtils } from "./WaitingUtils";
 
 export class Tour {
   id = "0";
@@ -13,6 +14,7 @@ export class Tour {
   active: 1 | 0 = 1;
   blocks: TourismBlock[] = [];
   images: string[] = [];
+  reviews?: Review[];
 
   constructor(dto: TourDTO) {
     this.id = dto.id;
@@ -49,6 +51,7 @@ export class ToursStore {
   loading = false;
   static PATH_TO_IMAGES = "uploads/tours/";
   instanceLoadable = new LoadableMixIn(this);
+  reviews: Review[] = [];
 
   constructor() {
     makeAutoObservable(this);
@@ -56,6 +59,31 @@ export class ToursStore {
 
   get dataCount() {
     return this.tours.length;
+  }
+
+  setReviews(reviews: Review[]) {
+    runInAction(() => {
+      this.reviews = reviews;
+    });
+  }
+
+  get toursWithReviews() {
+    // Группируем отзывы по ID адреса
+    const reviewsByTours = this.reviews.reduce(
+      (acc, review) => {
+        if (!acc[review.entity_id]) {
+          acc[review.entity_id] = [];
+        }
+        acc[review.entity_id].push(review);
+        return acc;
+      },
+      {} as Record<number, Review[]>,
+    );
+
+    return this.tours.map((tour) => ({
+      ...tour,
+      reviews: reviewsByTours[Number(tour.id)] ?? [],
+    }));
   }
 
   async setData() {

@@ -1,11 +1,11 @@
-import { observer } from "mobx-react-lite";
-import styles from "./NotePatches.module.css";
-import { formNotesStore, Note } from "@/stores/NotesStore";
-import { Top } from "./Top";
-import { Element } from "./Element";
-import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
 import PlusIcon from "@/assets/icons/common/plus.svg?react";
+import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
+import { formNotesStore, Note } from "@/stores/NotesStore";
+import { observer } from "mobx-react-lite";
 import { useState } from "react";
+import { Element } from "./Element";
+import styles from "./NotePatches.module.css";
+import { Top } from "./Top";
 import { Viewers } from "./Viewers";
 
 export const Item = observer(({ item, editMode }: { item: Note; editMode?: boolean }) => {

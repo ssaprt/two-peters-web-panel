@@ -59,7 +59,7 @@ export const useFormEditCategory = (
     substrate: previewSubstrate
       ? previewSubstrate
       : category.new_category
-        ? `${CategoriesStore.defaultSubstrate}default.png`
+        ? `${CategoriesStore.defaultSubstrate}default.jpg`
         : `${CategoriesStore.path}${category.id}/${category.substrate}?v=${category.cashe}`,
   };
 

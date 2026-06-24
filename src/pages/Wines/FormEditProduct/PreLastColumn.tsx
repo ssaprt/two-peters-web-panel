@@ -1,7 +1,7 @@
-import { observer } from "mobx-react-lite";
-import styles from "./FormEditProduct.module.css";
-import { AwardsList } from "../Awards/AwardsList";
 import { Award } from "@/stores/AwardsStore";
+import { observer } from "mobx-react-lite";
+import { AwardsList } from "../Awards/AwardsList";
+import styles from "./FormEditProduct.module.css";
 
 interface PreLastColumnProps {
   productId: number;

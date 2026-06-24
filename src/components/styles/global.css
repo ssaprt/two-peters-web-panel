@@ -1,19 +1,20 @@
 :root {
-    --left-menu-default-width: 60px;
-    --global-color-link: #ccbf7f;
-    --global-warning-color: #d3e29d;
-    --global-default-color-text: rgb(188, 188, 188);
-    --global-bg-color: #262626;
-    --global-neutral-color: #e2dfcf;
-    --success-color: rgb(27, 180, 121);
-    --danger-color: #d9534f;
-    --default-backdrop-color: rgba(255, 228, 148, 0.15);
-    --1nth-global-pallet: url("@/assets/pallets/pallet_pattern_loader.png") repeat;
-    --pallet-from-site: url('@/assets/pallets/from_site.svg');
-    --cursor-1: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50"><path d="M35.3 32.5c-.9 1-1.9 1.9-2.9 2.7l11.7 11.7 2.8-2.8L35.3 32.5zM38 20c0-9.4-7.6-17-17-17S4 10.6 4 20s7.6 17 17 17S38 29.4 38 20zM29 21h-7v7h-2v-7h-7v-2h7v-7h2v7h7V21z" fill="rgba(255, 228, 148, 0.95)" stroke="black" /></svg>') 16 16;
+  --left-menu-default-width: 60px;
+  --global-color-link: #ccbf7f;
+  --global-warning-color: #d3e29d;
+  --global-default-color-text: rgb(188, 188, 188);
+  --global-bg-color: #262626;
+  --global-neutral-color: #e2dfcf;
+  --success-color: rgb(27, 180, 121);
+  --global-wine-color: #781230;
+  --danger-color: #d9534f;
+  --default-backdrop-color: rgba(255, 228, 148, 0.15);
+  --1nth-global-pallet: url("@/assets/pallets/pallet_pattern_loader.png") repeat;
+  --pallet-from-site: url("@/assets/pallets/from_site.svg");
+  --cursor-1: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50"><path d="M35.3 32.5c-.9 1-1.9 1.9-2.9 2.7l11.7 11.7 2.8-2.8L35.3 32.5zM38 20c0-9.4-7.6-17-17-17S4 10.6 4 20s7.6 17 17 17S38 29.4 38 20zM29 21h-7v7h-2v-7h-7v-2h7v-7h2v7h7V21z" fill="rgba(255, 228, 148, 0.95)" stroke="black" /></svg>')
+    16 16;
 }
 
-
 html {
-    color: var(--global-default-color-text);
+  color: var(--global-default-color-text);
 }

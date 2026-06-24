@@ -1,0 +1,226 @@
+.reviews {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  gap: 24px;
+  position: relative;
+}
+
+.overlayReview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  gap: 2px;
+  padding: 4px 0px;
+  /* background: rgba(255, 255, 255, 0.03);
+    box-shadow: 0 0 5px 0px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(0, 0, 0, 0.55); */
+}
+
+.top {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+
+  border-radius: 4px;
+  align-items: start;
+  position: relative;
+}
+
+.top.admin {
+  background: rgba(216, 188, 160, 0.251);
+  border-radius: 8px;
+  padding: 6px;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.icon {
+  width: 30px;
+  height: 40px;
+  padding: 0;
+}
+
+.admin .icon {
+  width: 30px;
+  height: 30px;
+}
+
+.admin {
+  background: rgba(216, 188, 160, 0.251);
+  border-radius: 0 0 12px 12px;
+}
+
+.icon > div {
+  transform: scale(0.5);
+  position: relative;
+  height: 0px;
+}
+
+.admin .icon > div {
+  transform: scale(1);
+  position: relative;
+  height: auto;
+}
+
+.topContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+
+  align-items: start;
+}
+
+.topContent span:first-child {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.admin .topContent span:first-child {
+  color: var(--global-color-link);
+}
+
+.topContent span:nth-child(2) {
+  font-size: 10px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.body {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 4px 12px;
+  border-radius: 12px;
+  align-items: start;
+  justify-content: space-between;
+  max-width: 600px;
+}
+
+.body.admin {
+  margin-top: 6px;
+}
+
+html[data-device="mobile"] .body {
+  max-width: 100%;
+}
+
+.text {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.reply {
+  display: flex;
+  flex-direction: row;
+  gap: 2px;
+  height: max-content;
+  align-items: center;
+  position: relative;
+  user-select: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 2px;
+}
+
+.reply:hover {
+  opacity: 0.8;
+}
+
+.reply svg {
+  width: 12px;
+  height: 12px;
+  fill: rgba(255, 255, 255, 0.35);
+}
+
+.reply span {
+  font-size: 10px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* .rate svg:hover {
+    fill: var(--global-color-link);
+} */
+
+.replies {
+  margin-left: 15px;
+  padding-left: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.line {
+  position: absolute;
+  left: 0px;
+  top: 0;
+  width: 10px;
+  border-left: 1px solid rgb(109, 109, 109);
+  /* height задаётся через JS */
+}
+
+/* горизонтальный усик к каждому ответу */
+.replies > .overlayReview {
+  position: relative;
+}
+
+.replies > .overlayReview::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 22px;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid rgb(109, 109, 109);
+  border-left: 1px solid rgb(109, 109, 109);
+  border-bottom-left-radius: 60px;
+}
+
+.repliesFlat {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+  padding-top: 8px;
+  gap: 8px;
+}
+
+.max > .overlayReview::before {
+  display: none;
+}
+
+.otherReply {
+  color: var(--global-color-link);
+  font-size: 12px;
+}
+
+.name {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.replyTo {
+  font-size: 9px;
+  font-weight: 300;
+  color: var(--global-color-link);
+  margin-left: 6px;
+}
+
+.rateButton {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.hideButton {
+  position: sticky;
+  right: 20px;
+  top: 20px;
+}

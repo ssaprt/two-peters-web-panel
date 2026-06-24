@@ -1,9 +1,10 @@
 import { universalServices } from "@/services/UniversalServices";
+import { Review } from "@/types/Reviews";
+import { addNotification } from "@/utils/addNotification";
 import { makeAutoObservable, runInAction } from "mobx";
-import { WaitingUtils } from "./WaitingUtils";
 import { addressesContentState } from "./ComponentsState/AddressesContentState";
 import { LoadableMixIn } from "./LoadableMixIn";
-import { addNotification } from "@/utils/addNotification";
+import { WaitingUtils } from "./WaitingUtils";
 
 export interface DayTypes {
   id: number;
@@ -60,6 +61,7 @@ export interface AddressTypes {
   phone_address: string;
   //изображение
   img_address: string;
+  reviews?: Review[];
   //связанные события
   fairs_ids: number[];
   //связанные дни
@@ -92,6 +94,7 @@ export class Address {
   img_address: string = "";
   //связанные события
   fairs_ids: number[] = [];
+  reviews: Review[] = [];
   //связанные дни
   days: Day[] = [];
   //timezone
@@ -119,9 +122,10 @@ export class Address {
 export class AddressesStore {
   CURRENT_ACTION: "add" | "edit" | "delete" | "info" | "show_fairs" | null = null;
   static readonly path: string = "uploads/addresses/";
-  static readonly defaultImage: string = "/uploads/addresses/default/address.webp";
+  static readonly defaultImage: string = "/uploads/addresses/default/address.jpg";
   private _addresses: Address[] = [];
   instanceLoadable = new LoadableMixIn(this);
+  reviews: Review[] = [];
 
   constructor() {
     makeAutoObservable(this);
@@ -159,6 +163,31 @@ export class AddressesStore {
         this._addresses.unshift(new Address(data));
       });
     }
+  }
+
+  setReviews(reviews: Review[]) {
+    runInAction(() => {
+      this.reviews = reviews;
+    });
+  }
+
+  get addressesWithReviews() {
+    // Группируем отзывы по ID адреса
+    const reviewsByAddress = this.reviews.reduce(
+      (acc, review) => {
+        if (!acc[review.entity_id]) {
+          acc[review.entity_id] = [];
+        }
+        acc[review.entity_id].push(review);
+        return acc;
+      },
+      {} as Record<number, Review[]>,
+    );
+
+    return this._addresses.map((address) => ({
+      ...address,
+      reviews: reviewsByAddress[address.id] ?? [],
+    }));
   }
 
   private _initAddresses(addresses: AddressTypes | AddressTypes[]) {

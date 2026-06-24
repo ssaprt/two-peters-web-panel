@@ -1,19 +1,21 @@
-import { observer } from "mobx-react-lite";
-import styles from "./AddressComponent.module.css";
-import { addressesStore, AddressTypes } from "@/stores/AddressesStore";
-import { Image } from "./Image";
-import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
-import EditIcon from "@/assets/icons/common/edit.svg?react";
-import { DefaultSwitch } from "@/components/switch/DefaultSwitch/DefaultSwitch";
-import IconTrash from "@/assets/icons/common/trash.svg?react";
 import IconCalendar from "@/assets/icons/common/calendar.svg?react";
-import { formatScheduleText } from "@/utils/Addresses/addressComponentHelper";
-import { toJS } from "mobx";
-import { addressesContentState } from "@/stores/ComponentsState/AddressesContentState";
-import { useEffect, useState } from "react";
-import { Bunner } from "./Bunner";
-import { addNotification } from "@/utils/addNotification";
+import EditIcon from "@/assets/icons/common/edit.svg?react";
 import IconFairs from "@/assets/icons/common/fairs.svg?react";
+import IconTrash from "@/assets/icons/common/trash.svg?react";
+import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
+import { Reviews } from "@/components/reviews/Reviews/Reviews";
+import { DefaultSwitch } from "@/components/switch/DefaultSwitch/DefaultSwitch";
+import { addressesStore, AddressTypes } from "@/stores/AddressesStore";
+import { addressesContentState } from "@/stores/ComponentsState/AddressesContentState";
+import { addNotification } from "@/utils/addNotification";
+import { formatScheduleText } from "@/utils/Addresses/addressComponentHelper";
+import clsx from "clsx";
+import { toJS } from "mobx";
+import { observer } from "mobx-react-lite";
+import { useEffect, useState } from "react";
+import styles from "./AddressComponent.module.css";
+import { Bunner } from "./Bunner";
+import { Image } from "./Image";
 
 interface AddressComponentProps {
   address: AddressTypes;
@@ -49,6 +51,7 @@ export const AddressComponent = observer(({ address }: AddressComponentProps) =>
             </div>
           )}
         </div>
+
         <div className={styles.center}>
           <div className={styles.switch} data-tooltip="Видят ли посетители сайта этот адрес">
             <span>Отображение:</span>
@@ -87,7 +90,14 @@ export const AddressComponent = observer(({ address }: AddressComponentProps) =>
       </div>
 
       <Image address={address} />
-
+      <div
+        className={clsx(
+          "absolute bottom-[66px] py-[2px] px-2 left-1/2 transform -translate-x-1/2 z-10",
+          styles.reviews,
+        )}
+      >
+        <Reviews entity_id={Number(address.id)} entity_type="address" name={address.address} />
+      </div>
       <div className={styles.bottom}>
         <span className={styles.address}>{address.city + ", " + address.address}</span>
       </div>

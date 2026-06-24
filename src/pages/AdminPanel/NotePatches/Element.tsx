@@ -1,15 +1,15 @@
+import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
+import { NoteElementType } from "@/types/NotesTypes";
 import { observer } from "mobx-react-lite";
 import styles from "./NotePatches.module.css";
-import { NoteElementType } from "@/types/NotesTypes";
-import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
 // import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
-import clsx from "clsx";
 import { CancelButton } from "@/components/button/SaveEditCancel/CancelButton";
-import { TextAreaWithScrollBar } from "@/components/textarea/TextAreaWithScrollBar/TextAreaWithScrollBar";
-import { formNotesStore } from "@/stores/NotesStore";
-import { useImagePreview } from "@/hooks/useImagePreview";
-import { useEffect } from "react";
 import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
+import { TextAreaWithScrollBar } from "@/components/textarea/TextAreaWithScrollBar/TextAreaWithScrollBar";
+import { useImagePreview } from "@/hooks/useImagePreview";
+import { formNotesStore } from "@/stores/NotesStore";
+import clsx from "clsx";
+import { useEffect } from "react";
 
 interface ElementProps {
   idNote: number;
@@ -34,7 +34,7 @@ export const Element = observer(({ idNote, el, editMode }: ElementProps) => {
     <div className={styles.element}>
       {el.type === "image" ? (
         <div className={clsx(editMode && styles.overlayElement, editMode && styles.imageEdit)}>
-          <DefaultObserveImage src_image={src || "uploads/fairs/default/default.png"} alt="image" />
+          <DefaultObserveImage src_image={src || "uploads/fairs/default/default.jpg"} alt="image" />
           {editMode && (
             <section className={styles.imgDivButtons}>
               {!file ? (
@@ -56,9 +56,7 @@ export const Element = observer(({ idNote, el, editMode }: ElementProps) => {
           {editMode ? (
             <TextAreaWithScrollBar
               backValue={(e) => formNotesStore.updateValueElement(idNote, el.id, "text", e)}
-            >
-              {el.content}
-            </TextAreaWithScrollBar>
+            ></TextAreaWithScrollBar>
           ) : (
             <span>{el.content}</span>
           )}

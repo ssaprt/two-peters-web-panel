@@ -1,9 +1,9 @@
+import { CoversOrSubstrates } from "@/components/CoversAndSubstrates/CoversOrSubstrates";
 import { DefaultReference } from "@/components/reference/DefaultReference/DefaultReference";
-import { observer } from "mobx-react-lite";
-import { useEffect } from "react";
 import { useBreadCrumbsCovers } from "@/hooks/BreadCrumbs/useBreadCrumbsCovers";
 import { InstanceSubstrateOrCover, coversStore } from "@/stores/CoversOrSubstratesStore";
-import { CoversOrSubstrates } from "@/components/CoversAndSubstrates/CoversOrSubstrates";
+import { observer } from "mobx-react-lite";
+import { useEffect } from "react";
 
 export const CollectionCovers = observer(() => {
   const breadCrumbs = useBreadCrumbsCovers();
@@ -30,7 +30,7 @@ export const CollectionCovers = observer(() => {
         </span>
         <span style={{ fontSize: "12px", color: "var(--global-warning-color)" }}>
           Лучше использовать изображения, размер которых не превышает 10MB, и которые имеют следующие
-          расширения: SVG, PNG, WEBP.
+          расширения: SVG, PNG, WEBP, JPG.
         </span>
       </DefaultReference>
     </CoversOrSubstrates>

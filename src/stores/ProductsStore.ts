@@ -1,11 +1,12 @@
-import { ProductInterface } from "@/types/Product.interface";
-import { makeAutoObservable, runInAction } from "mobx";
-import { WaitingUtils } from "./WaitingUtils";
-import { Award, awardsStore } from "./AwardsStore";
 import { universalServices } from "@/services/UniversalServices";
+import { ProductInterface } from "@/types/Product.interface";
+import { Review } from "@/types/Reviews";
+import { addNotification } from "@/utils/addNotification";
+import { makeAutoObservable, runInAction } from "mobx";
+import { Award, awardsStore } from "./AwardsStore";
 import { EditAndAddProductStore, editAndAddProductStore } from "./EditAndAddProductStore";
 import { LoadableMixIn } from "./LoadableMixIn";
-import { addNotification } from "@/utils/addNotification";
+import { WaitingUtils } from "./WaitingUtils";
 
 export class Product {
   //id
@@ -36,6 +37,7 @@ export class Product {
   price: number = 0;
   //возможность заказа
   buy: 0 | 1 = 0;
+  reviews?: Review[];
   //награды
   awards: Award[] = [];
   cashe?: number = Date.now();
@@ -97,6 +99,7 @@ export class ProductsStore {
   static path: string = "uploads/products/";
   static defaultImage = "uploads/products/default/product.png";
   instanceLoadable = new LoadableMixIn(this);
+  reviews: Review[] = [];
 
   constructor() {
     makeAutoObservable(this);
@@ -104,6 +107,31 @@ export class ProductsStore {
 
   get dataCount() {
     return this._products.length;
+  }
+
+  setReviews(reviews: Review[]) {
+    runInAction(() => {
+      this.reviews = reviews;
+    });
+  }
+
+  get productsWithReviews() {
+    // Группируем отзывы по ID адреса
+    const reviewsByProducts = this.reviews.reduce(
+      (acc, review) => {
+        if (!acc[review.entity_id]) {
+          acc[review.entity_id] = [];
+        }
+        acc[review.entity_id].push(review);
+        return acc;
+      },
+      {} as Record<number, Review[]>,
+    );
+
+    return this._products.map((product) => ({
+      ...product,
+      reviews: reviewsByProducts[product.id] ?? [],
+    }));
   }
 
   // Инициализация продуктов из массива или одиночного объекта

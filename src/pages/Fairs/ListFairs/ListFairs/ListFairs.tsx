@@ -1,24 +1,38 @@
 import { observer } from "mobx-react-lite";
 
-import { PagesBox } from "@/components/overlays/OverlayPages/PagesBox";
-import { PagesHeader } from "@/components/overlays/OverlayPages/PagesHeader";
-import { PagesBody } from "@/components/overlays/OverlayPages/PagesBody";
-import { fairsSearcherStore } from "@/stores/SearcherStore";
-import { Fair, fairsStore } from "@/stores/FairsStore";
+import PlusIcon from "@/assets/icons/common/plus.svg?react";
 import { BreadCrumbs } from "@/components/breadcrumbs/BreadCrumbs";
 import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
-import PlusIcon from "@/assets/icons/common/plus.svg?react";
-import { formFairStore } from "@/stores/FormFair";
-import { useListFairsActions } from "@/hooks/Fairs/useListFairsActions";
-import { Popup } from "./Popup";
-import { List } from "./List";
-import { useEffect, useState } from "react";
 import { DefaultLoader } from "@/components/loaders/DefaultLoader/DefaultLoader";
+import { PagesBody } from "@/components/overlays/OverlayPages/PagesBody";
+import { PagesBox } from "@/components/overlays/OverlayPages/PagesBox";
+import { PagesHeader } from "@/components/overlays/OverlayPages/PagesHeader";
+import { useListFairsActions } from "@/hooks/Fairs/useListFairsActions";
 import { fairsContentState } from "@/stores/ComponentsState/FairsContentState";
+import { Fair, fairsStore } from "@/stores/FairsStore";
+import { formFairStore } from "@/stores/FormFair";
+import { useGetReviewsTreeQuery } from "@/stores/redux/api/reviewsApi";
+import { fairsSearcherStore } from "@/stores/SearcherStore";
+import { useEffect, useState } from "react";
+import { List } from "./List";
+import { Popup } from "./Popup";
 
 export const ListFairs = observer(() => {
   const breadCrumbs = useListFairsActions();
   const [hideLoader, setHideLoader] = useState(false);
+
+  const { data } = useGetReviewsTreeQuery(
+    { entityType: "fair" },
+    {
+      pollingInterval: 60000,
+    },
+  );
+
+  useEffect(() => {
+    if (data?.reviews) {
+      fairsStore.setReviews(data.reviews);
+    }
+  }, [data]);
 
   useEffect(() => {
     fairsStore.instanceLoadable.initReaction();
@@ -41,6 +55,7 @@ export const ListFairs = observer(() => {
                 { name: "DATE_START", name_field: "date_start" },
                 { name: "DATE_END", name_field: "date_end" },
                 { name: "ID", name_field: "id" },
+                { name: "REVIEWS", name_field: "reviews" },
               ],
               arraySort: fairsSearcherStore.filterList,
               returnSort: (sorted, sortFn) => {

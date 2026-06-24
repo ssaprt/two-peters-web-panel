@@ -33,6 +33,8 @@ export class FormFair {
   img_file: File | null = null;
   tags: EachTag[] = [];
   new_fair: boolean = false;
+  address: string = "";
+  price?: number | null;
 
   action_fair: boolean = false;
 
@@ -70,6 +72,12 @@ export class FormFair {
             break;
           case "img_file":
             this.img_file = value;
+            break;
+          case "address":
+            this.address = value;
+            break;
+          case "price":
+            this.price = value;
             break;
           case "new_fair":
             this.new_fair = value;
@@ -145,6 +153,8 @@ export class FormFair {
       this.active = 1;
       this.img = "";
       this.img_file = null;
+      this.address = "";
+      this.price = null;
       this.tags = [];
       this.action_fair = false;
     });

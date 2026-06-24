@@ -1,7 +1,8 @@
+import { Reviews } from "@/components/reviews/Reviews/Reviews";
+import { categoriesStore } from "@/stores/CategoriesStore";
+import { Product } from "@/stores/ProductsStore";
 import { observer } from "mobx-react-lite";
 import styles from "../ProductContent/ProductsContent.module.css";
-import { Product } from "@/stores/ProductsStore";
-import { categoriesStore } from "@/stores/CategoriesStore";
 
 interface RightProps {
   product: Product;
@@ -11,6 +12,7 @@ export const Right = observer(({ product }: RightProps) => {
   return (
     <div className={styles.right}>
       <div className={styles.description}>{product.description}</div>
+      <Reviews entity_id={product.id} entity_type="product" name={product.name_wine} />
       <div className={styles.rightHeader}>
         <div className={styles.rightHeaderSection}>
           <span>категория</span>

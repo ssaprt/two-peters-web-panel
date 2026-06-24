@@ -3,6 +3,7 @@ import BackIcon from "@/assets/icons/common/return.svg?react";
 import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
 import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
 import { Date as DateComponent } from "@/components/input/Date/Date";
+import { InputAndLabelTextBox } from "@/components/input/InputAndLabelTextBox/InputAndLabelTextBox";
 import { DefaultReference } from "@/components/reference/DefaultReference/DefaultReference";
 import { DefaultScrollBar } from "@/components/scrollbar/DefaultScrollBar/DefaultScrollBar";
 import { DefaultSwitch } from "@/components/switch/DefaultSwitch/DefaultSwitch";
@@ -21,7 +22,7 @@ interface LeftColumnProps {
 
 export const LeftColumn = observer(({ file, img, changeFile, handleClear }: LeftColumnProps) => {
   const defaultValueTitle = useRef<string>(formFairStore.title_article);
-  console.log(defaultValueTitle);
+  const defaultAddress = useRef<string>(formFairStore.address);
 
   return (
     <div className={styles.left}>
@@ -34,6 +35,29 @@ export const LeftColumn = observer(({ file, img, changeFile, handleClear }: Left
         </div>
 
         <div className={styles.section}>
+          <span>Место проведения</span>
+          <TextAreaWithScrollBar backValue={(e) => formFairStore.setAnyField({ address: e })}>
+            {defaultAddress.current}
+          </TextAreaWithScrollBar>
+        </div>
+
+        <div className={styles.section}>
+          <span>Цена билета</span>
+          <InputAndLabelTextBox
+            idAndForHTML="Price"
+            labelText="Цена билетов (если известно)"
+            props={{
+              value: formFairStore.price ?? "",
+              onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+                const val = e.target.value;
+                formFairStore.setAnyField({ price: val === "" ? null : Number(val) });
+              },
+              placeholder: "",
+            }}
+          />
+        </div>
+
+        <div className={styles.section}>
           <span>Фото \ видео события</span>
           <DefaultReference title="Информация">
             <span>
@@ -42,7 +66,7 @@ export const LeftColumn = observer(({ file, img, changeFile, handleClear }: Left
             </span>
             <span>
               Рекомендуется загружать видео и фото, где ширина и высота похожи на размеры экрана
-              пк\ноутбука\картины. Разрешенные форматы: WEBP, PNG, MP4
+              пк\ноутбука\картины. Разрешенные форматы: WEBP, PNG, JPG, MP4
             </span>
           </DefaultReference>
           <div className={styles.overlayImgBlock}>
@@ -54,7 +78,7 @@ export const LeftColumn = observer(({ file, img, changeFile, handleClear }: Left
           <span>Управление видео\фото</span>
           <input
             type="file"
-            accept="image/png, image/webp, video/mp4"
+            accept="image/png, image/webp, video/mp4, image/jpeg"
             onChange={changeFile}
             hidden
             id="change-new-img"

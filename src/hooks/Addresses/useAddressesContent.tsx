@@ -1,7 +1,7 @@
+import { Address, addressesStore } from "@/stores/AddressesStore";
 import { addressesSearcherStore } from "@/stores/SearcherStore";
 import { useEffect } from "react";
 import { useBreadCrumbsAddresses } from "../BreadCrumbs/useBreadcrumbsAddresses";
-import { Address, addressesStore } from "@/stores/AddressesStore";
 
 export const useAddressesContent = () => {
   // инициализация хлебных крошек

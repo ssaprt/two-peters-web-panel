@@ -1,25 +1,39 @@
 import PlusIcon from "@/assets/icons/common/plus.svg?react";
+import { BreadCrumbs } from "@/components/breadcrumbs/BreadCrumbs";
 import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
+import { NotFound } from "@/components/emptyPlaceholders/NotFound/NotFound";
+import { DefaultLoader } from "@/components/loaders/DefaultLoader/DefaultLoader";
 import { PagesBody } from "@/components/overlays/OverlayPages/PagesBody";
 import { PagesBox } from "@/components/overlays/OverlayPages/PagesBox";
 import { PagesHeader } from "@/components/overlays/OverlayPages/PagesHeader";
+import { useBreadCrumbsTours } from "@/hooks/BreadCrumbs/useBreadCrumbsTours";
+import { tourContentState } from "@/stores/ComponentsState/ToursContentState";
+import { useGetReviewsTreeQuery } from "@/stores/redux/api/reviewsApi";
+import { toursSearcherStore } from "@/stores/SearcherStore";
 import { Tour, toursStore } from "@/stores/ToursStore";
 import { observer } from "mobx-react-lite";
-import { TourItem } from "./TourItem";
-import styles from "./Content.module.css";
-import { BreadCrumbs } from "@/components/breadcrumbs/BreadCrumbs";
-import { useBreadCrumbsTours } from "@/hooks/BreadCrumbs/useBreadCrumbsTours";
-import { toursSearcherStore } from "@/stores/SearcherStore";
-import { NotFound } from "@/components/emptyPlaceholders/NotFound/NotFound";
-import { Popup } from "../Popup/Popup";
-import { tourContentState } from "@/stores/ComponentsState/ToursContentState";
 import { useEffect, useState } from "react";
-import { DefaultLoader } from "@/components/loaders/DefaultLoader/DefaultLoader";
+import { Popup } from "../Popup/Popup";
+import styles from "./Content.module.css";
+import { TourItem } from "./TourItem";
 
 export const Content = observer(() => {
   const breadCrumbs = useBreadCrumbsTours();
   const [hideLoader, setHideLoader] = useState(false);
   const isReady = toursStore.instanceLoadable.getLoadStore;
+
+  const { data } = useGetReviewsTreeQuery(
+    { entityType: "tour" },
+    {
+      pollingInterval: 60000,
+    },
+  );
+
+  useEffect(() => {
+    if (data?.reviews) {
+      toursStore.setReviews(data.reviews);
+    }
+  }, [data]);
 
   useEffect(() => {
     toursStore.instanceLoadable.initReaction();
@@ -38,6 +52,7 @@ export const Content = observer(() => {
               whoSort: [
                 { name: "NAME", name_field: "title" },
                 { name: "ID", name_field: "id" },
+                { name: "REVIEWS", name_field: "reviews" },
               ],
               arraySort: toursStore.tours,
               returnSort: (sorted, sortFn) => {

@@ -8,12 +8,11 @@ export class BreadCrumbsStorage {
   startAnim: boolean = false;
   positionShadow: "to_left" | "to_right" = "to_right";
   differentPageForAnim: string = "1s";
+  pendingPage: string | null = null;
   //eslint-disable-next-line
   allItems: any[] = [];
   sortFn: (<T>(items: T[]) => T[]) | null = null;
 
-  private _previousPosition: { left: string; top: string } | null = null;
-  private _positionUpdated: boolean = false;
   private _previousTotalPages: number = 0;
 
   constructor() {
@@ -32,25 +31,7 @@ export class BreadCrumbsStorage {
         }
 
         this.differentPageForAnim = `${Math.abs(prev - curr) || 1}s`;
-        this._positionUpdated = false;
       },
-    );
-
-    reaction(
-      () => this.positionTrack,
-      (position) => {
-        if (this._positionUpdated) return;
-
-        this._positionUpdated = true;
-        const hasPositionChanged = this._hasPositionChanged();
-
-        runInAction(() => {
-          if (hasPositionChanged && Object.keys(position).length > 0) {
-            this.startAnim = true;
-          }
-        });
-      },
-      { fireImmediately: false },
     );
 
     reaction(
@@ -74,25 +55,6 @@ export class BreadCrumbsStorage {
     });
   }
 
-  private _hasPositionChanged(): boolean {
-    if (!this._previousPosition) return true;
-    if (!this.positionTrack.left || !this.positionTrack.top) return true;
-
-    return (
-      this._previousPosition.left !== this.positionTrack.left ||
-      this._previousPosition.top !== this.positionTrack.top
-    );
-  }
-
-  private _saveCurrentPosition(): void {
-    if (!this.positionTrack.left || !this.positionTrack.top) return;
-
-    this._previousPosition = {
-      left: this.positionTrack.left,
-      top: this.positionTrack.top,
-    };
-  }
-
   get currentPageNumber(): number {
     return Number(this.currentPage) || 1;
   }
@@ -109,8 +71,6 @@ export class BreadCrumbsStorage {
 
   setItems<T>(items: T[]): void {
     runInAction(() => {
-      const oldTotalPages = this.getTotalPages;
-
       let newItems = items;
 
       if (this.sortFn) {
@@ -124,10 +84,6 @@ export class BreadCrumbsStorage {
       if (Number(this.currentPage) > newTotalPages) {
         this.currentPage = String(newTotalPages || 1);
       }
-
-      if (oldTotalPages !== newTotalPages) {
-        this._previousPosition = null;
-      }
     });
   }
 
@@ -139,8 +95,10 @@ export class BreadCrumbsStorage {
 
   removeItem(id: number | string): void {
     runInAction(() => {
-      //eslint-disable-next-line
-      const index = this.allItems.findIndex((item: any) => item.id === id);
+      const index = this.allItems.findIndex(
+        //eslint-disable-next-line
+        (item: any) => item.id === id,
+      );
       if (index !== -1) {
         this.allItems.splice(index, 1);
 
@@ -153,13 +111,34 @@ export class BreadCrumbsStorage {
     });
   }
 
-  navigateToPage = (page: string | null): void => {
-    const targetPage = page !== null ? page : "1";
-    if (this.startAnim || targetPage === this.currentPage) return;
+  startNavigateTo = (page: string): void => {
+    if (this.startAnim || page === this.currentPage) return;
 
     runInAction(() => {
-      this.currentPage = targetPage;
+      const prev = this.currentPageNumber;
+      const curr = Number(page);
+
+      this.pendingPage = page;
+      this.positionShadow = prev < curr ? "to_right" : "to_left";
+      this.differentPageForAnim = `${Math.abs(prev - curr) || 1}s`;
+      this.startAnim = true;
     });
+  };
+
+  commitPendingPage = (): void => {
+    runInAction(() => {
+      if (this.pendingPage !== null) {
+        this.currentPage = this.pendingPage;
+        this.pendingPage = null;
+      }
+      this.startAnim = false;
+    });
+  };
+
+  // оставляем для совместимости с ButtonPage и внешних вызовов
+  navigateToPage = (page: string | null): void => {
+    const targetPage = page !== null ? page : "1";
+    this.startNavigateTo(targetPage);
   };
 
   setPosition = (x: number, y: number): void => {
@@ -183,9 +162,6 @@ export class BreadCrumbsStorage {
   setStartAnimation = (start: boolean): void => {
     runInAction(() => {
       this.startAnim = start;
-      if (!start) {
-        this._saveCurrentPosition();
-      }
     });
   };
 
@@ -202,7 +178,7 @@ export class BreadCrumbsStorage {
       this.positionTrack = {};
       this.sizeTrack = {};
       this.currentPage = "1";
-      this._previousPosition = null;
+      this.pendingPage = null;
       this.allItems = [];
       this.startAnim = false;
     });
@@ -214,5 +190,6 @@ export const breadCrumbsStorageCovers = new BreadCrumbsStorage();
 export const breadCrumbsStorageSubStrate = new BreadCrumbsStorage();
 export const breadCrumbsStorageFairs = new BreadCrumbsStorage();
 export const breadCrumbsStorageAddresses = new BreadCrumbsStorage();
+export const breadCrumbsStorageReviews = new BreadCrumbsStorage();
 export const breadCrumbsTours = new BreadCrumbsStorage();
 export const breadCrumbsNotes = new BreadCrumbsStorage();

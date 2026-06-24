@@ -1,14 +1,16 @@
-import { GeneralBlock } from "../GeneralBlock/GeneralBlock";
-import { Login } from "@/layouts/Login";
-import { observer } from "mobx-react-lite";
-import { useEffect, useState } from "react";
 import { DefaultLoader } from "@/components/loaders/DefaultLoader/DefaultLoader";
 import { UserPanel } from "@/components/modals/UserPanel/UserPanel";
-import { userStore } from "@/stores/UserStore";
-import { authStore } from "@/stores/AuthStore";
-import { MenuLeft } from "../MenuLeft";
-import { MiniNotificationsManager } from "@/components/Notifications/MiniNotification/MiniNotificationsManager";
 import { ChangesBox } from "@/components/Notifications/Changes/ChangesBox";
+import { MiniNotificationsManager } from "@/components/Notifications/MiniNotification/MiniNotificationsManager";
+import { Login } from "@/layouts/Login";
+import { authStore } from "@/stores/AuthStore";
+import { store } from "@/stores/redux/store";
+import { userStore } from "@/stores/UserStore";
+import { observer } from "mobx-react-lite";
+import { useEffect, useState } from "react";
+import { Provider } from "react-redux";
+import { GeneralBlock } from "../GeneralBlock/GeneralBlock";
+import { MenuLeft } from "../MenuLeft";
 
 export const OverlayPrimary = observer(() => {
   const [viewDefaultLoad, setViewDefaultLoad] = useState(true);
@@ -41,12 +43,12 @@ export const OverlayPrimary = observer(() => {
       {!userStore.isLoading && (
         <>
           {!authStore.neededLogin ? (
-            <>
+            <Provider store={store}>
               <MenuLeft />
               <GeneralBlock />
               <UserPanel />
               <ChangesBox />
-            </>
+            </Provider>
           ) : (
             <Login />
           )}

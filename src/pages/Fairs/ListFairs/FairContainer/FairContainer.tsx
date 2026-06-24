@@ -1,18 +1,19 @@
+import EditIcon from "@/assets/icons/common/edit.svg?react";
+import { Fair, fairsStore } from "@/stores/FairsStore";
 import { observer } from "mobx-react-lite";
 import styles from "./FairContainer.module.css";
-import { Fair, fairsStore } from "@/stores/FairsStore";
-import EditIcon from "@/assets/icons/common/edit.svg?react";
 
-import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
-import { CancelButton } from "@/components/button/SaveEditCancel/CancelButton";
 import DeleteIcon from "@/assets/icons/common/trash.svg?react";
+import { CancelButton } from "@/components/button/SaveEditCancel/CancelButton";
+import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
+import { Reviews } from "@/components/reviews/Reviews/Reviews";
 import { DefaultSwitch } from "@/components/switch/DefaultSwitch/DefaultSwitch";
-import { formFairStore } from "@/stores/FormFair";
-import { useEffect, useState } from "react";
 import { fairsContentState } from "@/stores/ComponentsState/FairsContentState";
+import { formFairStore } from "@/stores/FormFair";
 import { addNotification } from "@/utils/addNotification";
-import { Left } from "./Left";
+import { useEffect, useState } from "react";
 import { Center } from "./Center";
+import { Left } from "./Left";
 
 interface Props {
   fair: Fair;
@@ -45,6 +46,7 @@ export const FairContainer = observer(({ fair }: Props) => {
   return (
     <div className={styles.container}>
       <Left fair={fair} />
+      <Reviews mini entity_id={Number(fair.id)} entity_type="fair" name={fair.title_article} />
       <Center fair={fair} />
       <div className={styles.right}>
         <div className={styles.active}>
@@ -72,6 +74,8 @@ export const FairContainer = observer(({ fair }: Props) => {
               date_end: fair.date_end,
               active: fair.active,
               img: fair.img_article,
+              address: fair.address,
+              price: fair.price,
               tags: fair.content,
               new_fair: false,
             });

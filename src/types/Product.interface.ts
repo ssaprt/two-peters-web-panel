@@ -1,4 +1,5 @@
 import { Award } from "@/stores/AwardsStore";
+import { Review } from "./Reviews";
 export interface ProductInterface {
   id: number;
   parent_category: number;
@@ -18,4 +19,5 @@ export interface ProductInterface {
   adressess_sell: string;
   buy: 0 | 1;
   awards: Award[] | null;
+  reviews?: Review[];
 }

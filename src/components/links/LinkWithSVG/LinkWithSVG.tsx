@@ -3,13 +3,14 @@ import styles from "./LinkWithSVG.module.css";
 
 interface LinkProps {
   children: React.ReactNode;
+  additional?: React.ReactNode;
   path: string;
   svg: React.ReactElement;
   className?: string;
   click: (el: HTMLAnchorElement, e: React.MouseEvent) => void;
 }
 
-export default function LinkWithSVG({ children, path, svg, className = "", click }: LinkProps) {
+export default function LinkWithSVG({ children, path, svg, className = "", additional, click }: LinkProps) {
   return (
     <NavLink
       onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -21,7 +22,8 @@ export default function LinkWithSVG({ children, path, svg, className = "", click
       to={path}
     >
       {svg}
-      <span>{children}</span>
+      <span className={styles.label}>{children}</span>
+      {additional}
     </NavLink>
   );
 }

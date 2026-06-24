@@ -1,9 +1,9 @@
-import { makeAutoObservable, runInAction } from "mobx";
-import { FullOverlayModalsControl } from "../FullOverlayModalsControl";
-import { formFairStore } from "../FormFair";
-import { permissionsStore } from "../PermissionsStore";
 import { UsersPermissions } from "@/types/Permissions.interface";
 import { normalizePhone } from "@/utils/phoneNormalize";
+import { makeAutoObservable, runInAction } from "mobx";
+import { formFairStore } from "../FormFair";
+import { FullOverlayModalsControl } from "../FullOverlayModalsControl";
+import { permissionsStore } from "../PermissionsStore";
 
 class FairsContentState {
   //general states
@@ -46,7 +46,7 @@ class FairsContentState {
   }
 
   validate = () => {
-    const { date_start, date_end } = formFairStore;
+    const { date_start, date_end, address } = formFairStore;
     const errors: {
       message: string;
     }[] = [];
@@ -75,7 +75,13 @@ class FairsContentState {
 
     if (!this.isValidPhones) {
       errors.push({
-        message: "Некорректные номера телефонов. Номер телефона может быть указан в формате из 11 цифр",
+        message: "Некорректный номер телефона. Номер телефона может быть указан в формате из 11 цифр",
+      });
+    }
+
+    if (address.length < 9) {
+      errors.push({
+        message: "Адрес не может быть короче 9 символов. Адрес проведения обязателен",
       });
     }
 

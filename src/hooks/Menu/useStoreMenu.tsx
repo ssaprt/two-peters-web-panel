@@ -1,14 +1,15 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 //icons
-import Wines from "@/assets/icons/common/wines.svg?react";
-import Home from "@/assets/icons/common/home.svg?react";
+import AdminIcon from "@/assets/icons/admin/admin.svg?react";
 import Addresses from "@/assets/icons/common/addresses.svg?react";
 import Fairs from "@/assets/icons/common/fairs.svg?react";
+import Home from "@/assets/icons/common/home.svg?react";
 import ToursIcon from "@/assets/icons/common/tours.svg?react";
 import CoversIcon from "@/assets/icons/common/video.svg?react";
-import AdminIcon from "@/assets/icons/admin/admin.svg?react";
+import Wines from "@/assets/icons/common/wines.svg?react";
 import { userStore } from "@/stores/UserStore";
+import { IconStarFilled } from "@tabler/icons-react";
 
 export const useStoreMenu = () => {
   const [defaultWidth, setDefaultWidth] = useState<string>("var(--left-menu-default-width)");
@@ -34,6 +35,7 @@ export const useStoreMenu = () => {
     { path: "/addresses", icon: <Addresses />, label: "Адреса" },
     { path: "/tours", icon: <ToursIcon />, label: "Туры" },
     { path: "/video_pages", icon: <CoversIcon />, label: "Видеообложки страниц" },
+    { path: "/reviews", icon: <IconStarFilled />, label: "Отзывы" },
   ];
 
   if (userStore.isAdmin) {
@@ -43,6 +45,7 @@ export const useStoreMenu = () => {
   // СИНХРОННО определяем активную ссылку при изменении пути
   useLayoutEffect(() => {
     if (firstLoad) {
+      //eslint-disable-next-line
       setFirstLoad((prev) => !prev);
     }
     const activeLink = links.find(
@@ -61,10 +64,21 @@ export const useStoreMenu = () => {
     }
   }, [location.pathname]);
 
+  function endTransition(e: TransitionEvent) {
+    if (e.propertyName === "top") {
+      // refArrow.current!.classList.remove(styles.transition);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          navigate(handleClickPath);
+        });
+      });
+    }
+  }
+
   useEffect(() => {
     const el = refArrow.current;
     if (!el) return;
-    //eslint-disable-next-line react-hooks/exhaustive-deps
+
     el.addEventListener("transitionend", endTransition);
 
     return () => {
@@ -82,17 +96,6 @@ export const useStoreMenu = () => {
   const handleMouseLeave = () => {
     setDefaultWidth("var(--left-menu-default-width)");
   };
-
-  function endTransition(e: TransitionEvent) {
-    if (e.propertyName === "top") {
-      // refArrow.current!.classList.remove(styles.transition);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          navigate(handleClickPath);
-        });
-      });
-    }
-  }
 
   const handleLinkClick = (path: string, element: HTMLAnchorElement, e: React.MouseEvent) => {
     e.preventDefault();

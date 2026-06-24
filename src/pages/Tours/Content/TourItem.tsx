@@ -1,5 +1,6 @@
 import AddressIcon from "@/assets/icons/sort/address.svg?react";
 import PhoneIcon from "@/assets/icons/tours/phone.svg?react";
+import { Reviews } from "@/components/reviews/Reviews/Reviews";
 import { Tour } from "@/stores/ToursStore";
 import { TourDTO } from "@/types/ToursTypes";
 import { observer } from "mobx-react-lite";
@@ -22,6 +23,9 @@ export const TourItem = observer(({ tour }: TourItemProps) => {
             {tour.title}
           </span>
           <TopRight tour={tour as Tour} />
+          <div className="absolute top-[60px] left-[10px] py-[2px] px-3 rounded-full bg-[var(--global-bg-color)]">
+            <Reviews entity_id={Number(tour.id)} entity_type="tour" name={tour.title} />
+          </div>
         </div>
 
         <div className={styles.bottom}>

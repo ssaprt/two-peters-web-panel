@@ -1,12 +1,12 @@
-import { observer } from "mobx-react-lite";
-import styles from "../Content/CategoryContent.module.css";
-import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
-import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
-import { SelectImagePopup } from "@/components/select/SelectImages/SelectImagePopup";
-import { coversStore } from "@/stores/CoversOrSubstratesStore";
 import DownloadIcon from "@/assets/icons/common/download.svg?react";
 import BackIcon from "@/assets/icons/common/return.svg?react";
+import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
+import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
+import { SelectImagePopup } from "@/components/select/SelectImages/SelectImagePopup";
 import { Category } from "@/stores/CategoriesStore";
+import { coversStore } from "@/stores/CoversOrSubstratesStore";
+import { observer } from "mobx-react-lite";
+import styles from "../Content/CategoryContent.module.css";
 
 interface CoverProps {
   finalPreview: Record<string, string>;
@@ -35,7 +35,7 @@ export const Cover = observer(
               <label htmlFor="change-new-cover">Загрузить новую обложку</label>
               <input
                 type="file"
-                accept="image/png, image/webp, image/svg+xml"
+                accept="image/png, image/webp, image/svg+xml, image/jpeg"
                 hidden
                 id="change-new-cover"
                 onChange={handleChangeCover}

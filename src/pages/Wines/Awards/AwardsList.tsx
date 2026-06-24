@@ -1,13 +1,13 @@
-import { Award } from "@/stores/AwardsStore";
-import styles from "./AwardsList.module.css";
-import { AwardComponent } from "./Award";
-import { SaveButton } from "@/components/button/SaveEditCancel/SaveButton";
-import { DefaultScrollBar } from "@/components/scrollbar/DefaultScrollBar/DefaultScrollBar";
-import { DefaultReference } from "@/components/reference/DefaultReference/DefaultReference";
-import { useEffect, useMemo, useState } from "react";
-import PlusIcon from "@/assets/icons/common/plus.svg?react";
-import { AwardProps, editAndAddProductStore } from "@/stores/EditAndAddProductStore";
 import EmptyIcon from "@/assets/icons/common/empty-awards.svg?react";
+import PlusIcon from "@/assets/icons/common/plus.svg?react";
+import { SaveButton } from "@/components/button/SaveEditCancel/SaveButton";
+import { DefaultReference } from "@/components/reference/DefaultReference/DefaultReference";
+import { DefaultScrollBar } from "@/components/scrollbar/DefaultScrollBar/DefaultScrollBar";
+import { Award } from "@/stores/AwardsStore";
+import { AwardProps, editAndAddProductStore } from "@/stores/EditAndAddProductStore";
+import { useEffect, useMemo, useState } from "react";
+import { AwardComponent } from "./Award";
+import styles from "./AwardsList.module.css";
 
 interface Props {
   awards: Award[];
@@ -16,12 +16,10 @@ interface Props {
 
 export const AwardsList = ({ awards, productId }: Props) => {
   const [awardsList, setAwardsList] = useState<AwardProps[]>(
-    awards.map((award) => ({ award, file_image_award: null }))
+    awards.map((award) => ({ award, file_image_award: null })),
   );
 
   const handleAwardChange = (id: number, updatedAward: Partial<Award>) => {
-    console.log(updatedAward);
-
     setAwardsList((prev) =>
       prev.map((item) =>
         item.award.id === id
@@ -29,14 +27,14 @@ export const AwardsList = ({ awards, productId }: Props) => {
               ...item,
               award: { ...item.award, ...updatedAward },
             }
-          : item
-      )
+          : item,
+      ),
     );
   };
 
   const handleImageChange = (id: number, file: File | null) => {
     setAwardsList((prev) =>
-      prev.map((item) => (item.award.id === id ? { ...item, file_image_award: file } : item))
+      prev.map((item) => (item.award.id === id ? { ...item, file_image_award: file } : item)),
     );
   };
 
@@ -83,7 +81,7 @@ export const AwardsList = ({ awards, productId }: Props) => {
         }}
       />
     ),
-    [awardsList]
+    [awardsList],
   );
 
   return (

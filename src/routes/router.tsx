@@ -1,9 +1,9 @@
+import { NotFound } from "@/pages/NotFound";
 import { Route, Routes } from "react-router-dom";
 import { DashBoardLayout } from "../layouts/DashBoardLayout/DashBoardLayout/DashBoardLayout";
-import { NotFound } from "@/pages/NotFound";
 
-import { ComponentType, lazy, Suspense } from "react";
 import { DefaultLoader } from "@/components/loaders/DefaultLoader/DefaultLoader";
+import { ComponentType, lazy, Suspense } from "react";
 
 const General = lazy(() =>
   import("@/pages/General").then((module) => ({
@@ -38,6 +38,12 @@ const Tours = lazy(() =>
 const PagesVideo = lazy(() =>
   import("@/pages/PagesVideo/PagesVideo").then((module) => ({
     default: module.PagesVideo as ComponentType,
+  })),
+);
+
+const Reviews = lazy(() =>
+  import("@/pages/Reviews/Reviews").then((module) => ({
+    default: module.Reviews as ComponentType,
   })),
 );
 
@@ -93,6 +99,15 @@ export function AppRoutes() {
           element={
             <Suspense fallback={<DefaultLoader elementIsReady={false} />}>
               <PagesVideo />
+            </Suspense>
+          }
+        />
+
+        <Route
+          path="reviews"
+          element={
+            <Suspense fallback={<DefaultLoader elementIsReady={false} />}>
+              <Reviews />
             </Suspense>
           }
         />

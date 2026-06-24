@@ -1,8 +1,8 @@
-import { observer } from "mobx-react-lite";
-import styles from "../ProductContent/ProductsContent.module.css";
+import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
 import { CategoriesStore, categoriesStore } from "@/stores/CategoriesStore";
 import { Product, ProductsStore } from "@/stores/ProductsStore";
-import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
+import { observer } from "mobx-react-lite";
+import styles from "../ProductContent/ProductsContent.module.css";
 
 interface LeftProps {
   product: Product;

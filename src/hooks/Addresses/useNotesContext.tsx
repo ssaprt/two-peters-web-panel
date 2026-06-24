@@ -1,7 +1,7 @@
+import { Note, notesStore } from "@/stores/NotesStore";
 import { notesSearcherStore } from "@/stores/SearcherStore";
 import { useEffect } from "react";
 import { useBreadCrumbsNotes } from "../BreadCrumbs/useBreadcrumbsNotes";
-import { Note, notesStore } from "@/stores/NotesStore";
 
 export const useNotesContext = () => {
   // инициализация хлебных крошек

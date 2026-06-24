@@ -1,8 +1,9 @@
 import { SearchFromInputText } from "@/components/modals/SearchFromInputText/SearchFromInputText";
-import styles from "./InputAndLabelTextBox.module.css";
+import { geoCodeStore } from "@/stores/GEO/GeoCodeStore";
+import clsx from "clsx";
 import { useRef } from "react";
 import { useDebouncedCallback } from "use-debounce";
-import { geoCodeStore } from "@/stores/GEO/GeoCodeStore";
+import styles from "./InputAndLabelTextBox.module.css";
 
 interface InputAndLabelTextBoxProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -15,7 +16,7 @@ interface InputAndLabelTextBoxProps {
     delay: number;
     onDebounce: (value: string) => void;
   };
-
+  className?: string;
   searchResultBox?: boolean;
 }
 
@@ -23,8 +24,10 @@ export const InputAndLabelTextBox = ({
   props,
   idAndForHTML,
   labelText,
+
   colorFocus,
   debounce,
+  className,
   searchResultBox,
 }: InputAndLabelTextBoxProps) => {
   const refInput = useRef<HTMLInputElement>(null);
@@ -57,7 +60,7 @@ export const InputAndLabelTextBox = ({
 
   return (
     <div
-      className={styles.boxLineInput}
+      className={clsx(styles.boxLineInput, className)}
       style={{ "--color-focus": colorFocus || "var(--global-color-link)" } as React.CSSProperties}
     >
       <input

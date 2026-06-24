@@ -1,4 +1,5 @@
 import { universalServices } from "@/services/UniversalServices";
+import { Review } from "@/types/Reviews";
 import { addNotification } from "@/utils/addNotification";
 import { normalizePhone } from "@/utils/phoneNormalize";
 import { makeAutoObservable, runInAction } from "mobx";
@@ -21,6 +22,8 @@ export interface FairInterface {
   date_end: string;
   title_article: string;
   img_article: string;
+  address: string;
+  price: number | null;
   content: ContentFairsTypes[];
 }
 
@@ -31,6 +34,8 @@ export class Fair {
   date_end = "";
   title_article = "";
   img_article = "";
+  address = "";
+  price: number | null = null;
   content: ContentFairsTypes[] = [];
   cache?: number;
 
@@ -43,6 +48,8 @@ export class Fair {
       this.title_article = data.title_article;
       this.img_article = data.img_article;
       this.content = data.content;
+      this.address = data.address;
+      this.price = data.price;
     }
 
     makeAutoObservable(this);
@@ -52,8 +59,9 @@ export class Fair {
 export class FairsStore {
   private _fairs: Fair[] = [];
   static path = "uploads/fairs/";
-  static default = "uploads/fairs/default/default.png";
+  static default = "uploads/fairs/default/default.jpg";
   instanceLoadable = new LoadableMixIn(this);
+  reviews: Review[] = [];
 
   constructor() {
     makeAutoObservable(this);
@@ -61,6 +69,31 @@ export class FairsStore {
 
   get dataCount() {
     return this._fairs.length;
+  }
+
+  setReviews(reviews: Review[]) {
+    runInAction(() => {
+      this.reviews = reviews;
+    });
+  }
+
+  get fairsWithReviews() {
+    // Группируем отзывы по ID адреса
+    const reviewsByFairs = this.reviews.reduce(
+      (acc, review) => {
+        if (!acc[review.entity_id]) {
+          acc[review.entity_id] = [];
+        }
+        acc[review.entity_id].push(review);
+        return acc;
+      },
+      {} as Record<number, Review[]>,
+    );
+
+    return this._fairs.map((fair) => ({
+      ...fair,
+      reviews: reviewsByFairs[fair.id] ?? [],
+    }));
   }
 
   updateFair(data: FairInterface, imgfile: boolean) {
@@ -73,6 +106,8 @@ export class FairsStore {
         fair.date_end = data.date_end;
         fair.active = data.active;
         fair.img_article = data.img_article;
+        fair.price = data.price;
+        fair.address = data.address;
         fair.content = data.content;
 
         if (imgfile) {
@@ -169,6 +204,8 @@ interface FairsResponseProps {
   active: 0 | 1;
   img: string;
   img_file: File | null;
+  address: string;
+  price: number | null;
   tags: EachTag[];
   new_fair: boolean;
 }
@@ -202,6 +239,8 @@ export class FairsUtils extends WaitingUtils {
         fd.append("date_start", data.date_start);
         fd.append("date_end", data.date_end);
         fd.append("active", data.active ? "1" : "0");
+        fd.append("address", data.address);
+        fd.append("price", data.price !== null ? String(data.price) : "0");
 
         data.tags.forEach((tag, index) => {
           Object.entries(tag).forEach(([key, value]) => {

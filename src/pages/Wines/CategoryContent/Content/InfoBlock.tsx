@@ -1,12 +1,12 @@
-import { DefaultReference } from "@/components/reference/DefaultReference/DefaultReference";
-import styles from "./CategoryContent.module.css";
-import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
-import { CategoriesStore } from "@/stores/CategoriesStore";
 import ArrowIcon from "@/assets/icons/common/arrow-breadcrumbs.svg?react";
-import { ProductsStore } from "@/stores/ProductsStore";
-import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
-import { observer } from "mobx-react-lite";
 import HideIcon from "@/assets/icons/common/close.svg?react";
+import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
+import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
+import { DefaultReference } from "@/components/reference/DefaultReference/DefaultReference";
+import { CategoriesStore } from "@/stores/CategoriesStore";
+import { ProductsStore } from "@/stores/ProductsStore";
+import { observer } from "mobx-react-lite";
+import styles from "./CategoryContent.module.css";
 
 interface Props {
   handleCancel: () => void;
@@ -51,7 +51,7 @@ export const InfoBlock = observer(({ handleCancel }: Props) => {
           <section className={styles.sectionDefaultProduct}>
             <DefaultObserveImage src_image={ProductsStore.defaultImage} />
           </section>
-          <DefaultObserveImage src_image={`${CategoriesStore.defaultSubstrate}/default.png`} alt="" />
+          <DefaultObserveImage src_image={`${CategoriesStore.defaultSubstrate}/default.jpg`} alt="" />
           <DefaultReference
             style={{ width: "100%", backgroundColor: "rgba(255, 255, 255, .03)" }}
             title="Подложка"

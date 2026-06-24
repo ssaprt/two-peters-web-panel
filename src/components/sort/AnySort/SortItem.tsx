@@ -1,17 +1,20 @@
-import styles from "./AnySort.module.css";
-import SortIcon from "@assets/icons/sort/sort.svg?react";
-import NameIcon from "@assets/icons/sort/font.svg?react";
+import FairsIcon from "@/assets/icons/sort/fairs.svg?react";
+import { Item, SortState } from "@/types/AnySortTypes";
 import AddressIcon from "@assets/icons/sort/address.svg?react";
-import CalendarIcon from "@assets/icons/sort/calendar.svg?react";
-import CalendarToIcon from "@assets/icons/sort/calendar-to.svg?react";
-import CalendarFromIcon from "@assets/icons/sort/calendar-from.svg?react";
-import PriceIcon from "@assets/icons/sort/price.svg?react";
-import SortWineIcon from "@assets/icons/sort/sort-wine.svg?react";
-import SeedingIcon from "@assets/icons/sort/seeding.svg?react";
 import AwardsIcon from "@assets/icons/sort/awards.svg?react";
+import CalendarFromIcon from "@assets/icons/sort/calendar-from.svg?react";
+import CalendarToIcon from "@assets/icons/sort/calendar-to.svg?react";
+import CalendarIcon from "@assets/icons/sort/calendar.svg?react";
 import ColorIcon from "@assets/icons/sort/color.svg?react";
 import DegreeIcon from "@assets/icons/sort/degree.svg?react";
-import { Item, SortState } from "@/types/AnySortTypes";
+import NameIcon from "@assets/icons/sort/font.svg?react";
+import PriceIcon from "@assets/icons/sort/price.svg?react";
+import SeedingIcon from "@assets/icons/sort/seeding.svg?react";
+import SortWineIcon from "@assets/icons/sort/sort-wine.svg?react";
+import SortIcon from "@assets/icons/sort/sort.svg?react";
+import { IconStar } from "@tabler/icons-react";
+import clsx from "clsx";
+import styles from "./AnySort.module.css";
 
 interface SortItemProps {
   isActive: boolean;
@@ -71,6 +74,15 @@ export const SortItem = ({ item, isActive, sortDirection, handleSort, sortState 
     case "DEGREE":
       props.icon = <DegreeIcon className={styles.icon} />;
       props.tooltip = `Сортировать по содержанию спирта (${sortState.direction === "desc" ? "по убыванию" : "по возрастанию"})`;
+      break;
+    case "FAIRS":
+      props.icon = <FairsIcon className={styles.icon} />;
+      props.tooltip = `Сортировать по количеству событий (${sortState.direction === "desc" ? "по убыванию" : "по возрастанию"})`;
+      break;
+
+    case "REVIEWS":
+      props.icon = <IconStar className={clsx(styles.icon, "stroke-none")} />;
+      props.tooltip = `Сортировать по количеству отзывов (${sortState.direction === "desc" ? "по убыванию" : "по возрастанию"})`;
       break;
   }
 

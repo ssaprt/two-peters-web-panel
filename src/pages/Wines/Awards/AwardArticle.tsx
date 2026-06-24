@@ -1,14 +1,14 @@
-import { observer } from "mobx-react-lite";
-import styles from "./AwardsList.module.css";
-import { CancelButton } from "@/components/button/SaveEditCancel/CancelButton";
 import DeleteIcon from "@/assets/icons/common/delete.svg?react";
-import { InputAndLabelTextBox } from "@/components/input/InputAndLabelTextBox/InputAndLabelTextBox";
-import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
+import { CancelButton } from "@/components/button/SaveEditCancel/CancelButton";
 import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
+import { DefaultObserveImage } from "@/components/image/DefaultObserveImage/DefaultObserveImage";
+import { InputAndLabelTextBox } from "@/components/input/InputAndLabelTextBox/InputAndLabelTextBox";
 import { Select } from "@/components/select/Select/Select";
 import { Award } from "@/stores/AwardsStore";
 import { fairsStore } from "@/stores/FairsStore";
-import { useEffect, useState } from "react";
+import { observer } from "mobx-react-lite";
+import { useEffect } from "react";
+import styles from "./AwardsList.module.css";
 
 interface AwardArticleProps {
   handleDeleteAward: () => void;
@@ -31,13 +31,11 @@ export const AwardArticle = observer(
     awardImg,
     handleClear,
   }: AwardArticleProps) => {
-    const [isAward, setIsAward] = useState(false);
     useEffect(() => {
-      if (!isAward) {
-        setIsAward(true);
+      if (award.award.fair_id === 0) {
         onAwardChange(award.award.id, { fair_id: 1 as number });
       }
-    }, [isAward]);
+    }, []);
 
     return (
       <div className={styles.award}>
@@ -73,7 +71,7 @@ export const AwardArticle = observer(
                   type="file"
                   id={`${award.award.id}-award`}
                   onChange={change}
-                  accept="image/png, image/webp, image/svg+xml"
+                  accept="image/png, image/webp, image/svg+xml, image/jpeg"
                   hidden
                 />
               </TematicalColorButton>
@@ -91,7 +89,9 @@ export const AwardArticle = observer(
             style={{ width: "auto" }}
             listSelect={fairsStore.fairsMap}
             defaultValue={award.award.fair_id !== 0 ? award.award.fair_id : 1}
-            valueBack={(value) => onAwardChange(award.award.id, { fair_id: value as number })}
+            valueBack={(value) => {
+              onAwardChange(award.award.id, { fair_id: Number(value) });
+            }}
           />
         </div>
       </div>

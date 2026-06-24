@@ -1,25 +1,37 @@
-import { observer } from "mobx-react-lite";
-import styles from "./AddressesContent.module.css";
+import PlusIcon from "@/assets/icons/common/plus.svg?react";
+import { BreadCrumbs } from "@/components/breadcrumbs/BreadCrumbs";
+import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
+import { NotFound } from "@/components/emptyPlaceholders/NotFound/NotFound";
+import { DefaultLoader } from "@/components/loaders/DefaultLoader/DefaultLoader";
+import { PagesBody } from "@/components/overlays/OverlayPages/PagesBody";
 import { PagesBox } from "@/components/overlays/OverlayPages/PagesBox";
 import { PagesHeader } from "@/components/overlays/OverlayPages/PagesHeader";
 import { useAddressesContent } from "@/hooks/Addresses/useAddressesContent";
-import { addressesSearcherStore } from "@/stores/SearcherStore";
-import { PagesBody } from "@/components/overlays/OverlayPages/PagesBody";
-import { BreadCrumbs } from "@/components/breadcrumbs/BreadCrumbs";
-import { NotFound } from "@/components/emptyPlaceholders/NotFound/NotFound";
-import PlusIcon from "@/assets/icons/common/plus.svg?react";
-import { TematicalColorButton } from "@/components/button/TematicalColorButton/TematicalColorButton";
-import { FormAddress } from "./AddressComponent/FormAddress/FormAddress";
-import { List } from "./List";
-import { addressesContentState } from "@/stores/ComponentsState/AddressesContentState";
 import { Address, addressesStore } from "@/stores/AddressesStore";
-import { DefaultLoader } from "@/components/loaders/DefaultLoader/DefaultLoader";
-import { useEffect, useState } from "react";
+import { addressesContentState } from "@/stores/ComponentsState/AddressesContentState";
 import { fairsStore } from "@/stores/FairsStore";
+import { useGetReviewsTreeQuery } from "@/stores/redux/api/reviewsApi";
+import { addressesSearcherStore } from "@/stores/SearcherStore";
+import { observer } from "mobx-react-lite";
+import { useEffect, useState } from "react";
+import { FormAddress } from "./AddressComponent/FormAddress/FormAddress";
+import styles from "./AddressesContent.module.css";
+import { List } from "./List";
 
 export const OverlayAddresses = observer(() => {
   const breadCrumbs = useAddressesContent();
+  const { data } = useGetReviewsTreeQuery(
+    { entityType: "address" },
+    {
+      pollingInterval: 60000,
+    },
+  );
 
+  useEffect(() => {
+    if (data?.reviews) {
+      addressesStore.setReviews(data.reviews);
+    }
+  }, [data]);
   const [hideLoader, setHideLoader] = useState(false);
 
   const isReady = addressesStore.instanceLoadable.getLoadStore && fairsStore.instanceLoadable.getLoadStore;
@@ -45,6 +57,8 @@ export const OverlayAddresses = observer(() => {
                 { name: "NAME", name_field: "name" },
                 { name: "CITY", name_field: "city" },
                 { name: "ID", name_field: "id" },
+                { name: "FAIRS", name_field: "fairs_ids" },
+                { name: "REVIEWS", name_field: "reviews" },
               ],
               arraySort: addressesSearcherStore.filterList,
               returnSort: (sorted, sortFn) => {
